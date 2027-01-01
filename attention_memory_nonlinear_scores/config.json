@@ -1,0 +1,15 @@
+{
+  "input_width": 64,
+  "classes": 16,
+  "seeds": [0, 1, 2, 3, 4],
+  "horizon": 512,
+  "device": "cuda",
+  "updates_per_write": 512,
+  "write_probability": 0.8,
+  "adam": {"lr": 0.001, "betas": [0.9, 0.999], "eps": 1e-8, "weight_decay": 0.0},
+  "eval_chunk": 64,
+  "newest_tolerance": {"rtol": 0.0003, "atol": 0.0003},
+  "checkpoint_interval": 32,
+  "pilot": {"architectures": ["A1", "C4", "D1", "D2"], "seed": 0, "horizon": 16},
+  "schedule": {"workers": 10, "report_seconds": 60}
+}
