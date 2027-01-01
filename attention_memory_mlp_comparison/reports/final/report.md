@@ -110,4 +110,25 @@ Curves are unsmoothed. Recall by age bins use inclusive lower bounds and exclusi
 
 Each architecture was evaluated for online retention of independent random associations. Attention received the available key prefix as features. An MLP received the query key alone. Gate success and update counts measure new-item fitting, while the recall curves measure retention of all attempted items. Coding gain also depends on probability calibration and can be negative when recall exceeds chance.
 
+MLP1 averaged 63.17 equivalent keys per 1,000 parameters. Causal attention averaged 24.01. Their gate success rates were 100.00% and 100.00%, and they averaged 24.28 and 28.37 updates per write. MLP1 led on 5 of 5 paired seeds, with every attempted write reaching the gate in both models.
+
+Causal attention ranked 4 on adjusted retention and 2 on coding gain. Residual variants improved mean coding gain in 1 of the four matched comparisons. All architectures had negative late coding gain. Over these checkpoints the assigned probabilities incurred a higher average log loss than a uniform 16-class predictor.
+
+Primary evaluation recorded exact ties in the maximum logit for MLP7 (215,477), RES7 (179,323), MLP4 (87,804), MLP3 (81,204), RES3 (24,651), RES4 (12,217), MLP2 (8,114), RES2 (4,437). These are item-checkpoint exposures. Every architecture uses the lowest class index on a tie. The counts help contextualize near-chance recall.
+
+Mean correct-item counts at selected early and middle checkpoints.
+
+| Architecture | Write 32 | Write 128 | Write 256 |
+| --- | ---: | ---: | ---: |
+| ATTN | 17.2 | 40.0 | 54.6 |
+| MLP1 | 31.2 | 92.8 | 122.4 |
+| MLP2 | 27.4 | 59.4 | 72.8 |
+| MLP3 | 19.6 | 40.4 | 46.2 |
+| MLP4 | 12.0 | 28.4 | 34.2 |
+| MLP7 | 7.8 | 12.8 | 26.0 |
+| RES2 | 28.2 | 66.2 | 77.8 |
+| RES3 | 22.4 | 48.4 | 58.6 |
+| RES4 | 19.6 | 39.2 | 47.0 |
+| RES7 | 10.6 | 21.2 | 32.8 |
+
 The comparisons use one Adam configuration, one ReLU activation for MLPs, variance-scaled residual blocks and architecture-specific initialization. Width and depth co-vary at this parameter budget. The seed count and multiple descriptive contrasts limit generalization. Plateau counts describe the measured interval. The results apply to this finite online protocol and these random labels.

@@ -316,6 +316,10 @@ def account(output, config, raw_rows, write_rows, incomplete, errors):
     limit = config["max_items"]
     primary_predictions = sum(row["n"] for row in raw_rows if row["mode"] == PRIMARY)
     assert primary_predictions == sum(row["n"] for row in write_rows)
+    ties_by_architecture = dict.fromkeys(config["architectures"], 0)
+    for row in raw_rows:
+        if row["mode"] == PRIMARY:
+            ties_by_architecture[row["architecture"]] += row["ties"]
     total_successes = sum(row["gate_passed"] for row in write_rows)
     time_span = None
     if starts and ends:
@@ -333,7 +337,8 @@ def account(output, config, raw_rows, write_rows, incomplete, errors):
         "primary_predictions_intended": intended_trajectories * limit * (limit + 1) // 2,
         "primary_predictions": primary_predictions,
         "full_predictions": sum(row["n"] for row in raw_rows if row["mode"] == FULL),
-        "numeric_argmax_ties": sum(row["ties"] for row in raw_rows if row["mode"] == PRIMARY),
+        "numeric_argmax_ties": sum(ties_by_architecture.values()),
+        "primary_argmax_ties_by_architecture": ties_by_architecture,
         "nonfinite_errors": sum("FloatingPointError" in error["error"] for error in errors),
         "worker_error_records": errors, "failed_worker_exits": failures, "incomplete": incomplete,
         "audit": "passed on all available committed checkpoints",
@@ -469,6 +474,11 @@ def make_report(destination, config, accounting, summary, endpoints, writes, con
         "received the available key prefix as features. An MLP received the query key alone. Gate success and "
         "update counts measure new-item fitting, while the recall curves measure retention of all attempted "
         "items. Coding gain also depends on probability calibration and can be negative when recall exceeds chance.",
+    ]
+    if not smoke_items and not accounting["incomplete"]:
+        lines.extend(interpret_results(by_m, by_ce, cost, contrasts, accounting))
+        lines.extend(checkpoint_comparison(summary))
+    lines += [
         "", "The comparisons use one Adam configuration, one ReLU activation for MLPs, "
         "variance-scaled residual blocks and architecture-specific initialization. Width and depth co-vary "
         "at this parameter budget. The seed count and multiple descriptive contrasts limit generalization. "
@@ -479,6 +489,68 @@ def make_report(destination, config, accounting, summary, endpoints, writes, con
     (destination / "figures.md").write_text("# Figure index\n\n" + "\n".join(
         f"- [{caption}]({filename})" for filename, caption in figures
     ) + "\n")
+
+
+def interpret_results(by_m, by_ce, cost, contrasts, accounting):
+    leader = by_m[0]
+    name = leader["architecture"]
+    attention = next(row for row in by_m if row["architecture"] == "ATTN")
+    advantage = next((row for row in contrasts if row["left"] == name and row["right"] == "ATTN"
+                      and row["metric"] == "tail_eta_m"), None)
+    retention = (
+        f"{name} averaged {leader['eta_m_mean']:.2f} equivalent keys per 1,000 parameters. "
+        f"Causal attention averaged {attention['eta_m_mean']:.2f}. Their gate success rates were "
+        f"{cost[name]['success_rate']:.2%} and {cost['ATTN']['success_rate']:.2%}, and they averaged "
+        f"{cost[name]['mean_updates']:.2f} and {cost['ATTN']['mean_updates']:.2f} updates per write."
+    )
+    if advantage is not None and cost[name]["exhaustions"] == cost["ATTN"]["exhaustions"] == 0:
+        retention += (
+            f" {name} led on {advantage['wins']} of {advantage['pairs']} paired seeds, "
+            "with every attempted write reaching the gate in both models."
+        )
+    residual_ce = [
+        row for row in contrasts if (row["left"], row["right"]) in DEPTH_PAIRS
+        and row["metric"] == "tail_eta_ce" and row["difference_mean"] > 0
+    ]
+    adjusted_rank = [row["architecture"] for row in by_m].index("ATTN") + 1
+    coding_rank = [row["architecture"] for row in by_ce].index("ATTN") + 1
+    coding = (
+        f"Causal attention ranked {adjusted_rank} on adjusted retention and {coding_rank} on coding gain. "
+        f"Residual variants improved mean coding gain in {len(residual_ce)} of the four matched comparisons."
+    )
+    if all(row["eta_ce_mean"] < 0 for row in by_ce):
+        coding += (
+            " All architectures had negative late coding gain. Over these checkpoints the assigned "
+            "probabilities incurred a higher average log loss than a uniform 16-class predictor."
+        )
+    ties = accounting["primary_argmax_ties_by_architecture"]
+    tied = sorted(((model, count) for model, count in ties.items() if count), key=lambda item: -item[1])
+    notes = ["", retention, "", coding]
+    if tied:
+        ranking = ", ".join(f"{model} ({count:,})" for model, count in tied)
+        notes += [
+            "", f"Primary evaluation recorded exact ties in the maximum logit for {ranking}. "
+            "These are item-checkpoint exposures. Every architecture uses the lowest class index on "
+            "a tie. The counts help contextualize near-chance recall.",
+        ]
+    return notes
+
+
+def checkpoint_comparison(summary):
+    milestones = (32, 128, 256)
+    lookup = {
+        (row["architecture"], row["n"]): row["m_mean"] for row in summary
+        if row["mode"] == PRIMARY and row["summary_type"] == "checkpoint" and row["n"] in milestones
+    }
+    lines = [
+        "", "Mean correct-item counts at selected early and middle checkpoints.", "",
+        "| Architecture | Write 32 | Write 128 | Write 256 |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for name in sorted({name for name, _ in lookup}):
+        values = " | ".join(f"{lookup[name, n]:.1f}" for n in milestones)
+        lines.append(f"| {name} | {values} |")
+    return lines
 
 
 if __name__ == "__main__":
