@@ -1,0 +1,474 @@
+{
+  "configuration_sha256": "85a40d40626548ea8363fc02ca8457fa8904d866022a0fbbe36d64253e613897",
+  "configuration": {
+    "id": "attention_memory_03_polynomial",
+    "schema": 1,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "keys": 512,
+    "concurrency": 10,
+    "input_dim": 64,
+    "key_dim": 8,
+    "classes": 16,
+    "dtype": "float32",
+    "tf32": false,
+    "deterministic_algorithms": true,
+    "device_name": "NVIDIA GeForce RTX 5090",
+    "max_updates": 512,
+    "gate_probability": 0.8,
+    "adam": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0
+    },
+    "rng": "NumPy PCG64 with SeedSequence([seed, stream_id]); draw normal float64 then cast to float32, labels int64, stream IDs X=1, y=2, W_Q=3, W_K=4, W_V=5",
+    "tail": [
+      385,
+      512
+    ],
+    "diagnostic_keys": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "checkpoint_stride": 64,
+    "architectures": {
+      "Ref": {
+        "name": "Standard",
+        "B": "A",
+        "P": 2048,
+        "scalars": {}
+      },
+      "Gain": {
+        "name": "Output gain",
+        "B": "g A",
+        "P": 2049,
+        "scalars": {
+          "g": 1
+        }
+      },
+      "Temp": {
+        "name": "Inverse temperature",
+        "B": "F(exp(u) S)",
+        "P": 2049,
+        "scalars": {
+          "u": 0
+        }
+      },
+      "Post1": {
+        "name": "Two transitions",
+        "B": "A^2",
+        "P": 2048,
+        "scalars": {}
+      },
+      "Post2": {
+        "name": "Fixed signed transitions",
+        "B": "2 A - A^2",
+        "P": 2048,
+        "scalars": {}
+      },
+      "Post3": {
+        "name": "Learned transitions",
+        "B": "a A + b A^2",
+        "P": 2050,
+        "scalars": {
+          "a": 1,
+          "b": 0
+        }
+      },
+      "Post4": {
+        "name": "Cubic transitions",
+        "B": "a A + b A^2 + c A^3",
+        "P": 2051,
+        "scalars": {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        }
+      },
+      "Pre1": {
+        "name": "Two score steps",
+        "B": "F(Hs)",
+        "P": 2048,
+        "scalars": {}
+      },
+      "Pre2": {
+        "name": "Fixed score correction",
+        "B": "F(2 S - Hs)",
+        "P": 2048,
+        "scalars": {}
+      },
+      "Pre3": {
+        "name": "Learned score mix, sqrt",
+        "B": "F(a S + b Hs)",
+        "P": 2050,
+        "scalars": {
+          "a": 1,
+          "b": 0
+        }
+      },
+      "Pre4": {
+        "name": "Learned score mix, mean",
+        "B": "F(a S + b Hm)",
+        "P": 2050,
+        "scalars": {
+          "a": 1,
+          "b": 0
+        }
+      },
+      "Mix1": {
+        "name": "Attended queries",
+        "B": "F(J)",
+        "P": 2048,
+        "scalars": {}
+      },
+      "Mix2": {
+        "name": "Fixed query correction",
+        "B": "F(2 S - J)",
+        "P": 2048,
+        "scalars": {}
+      },
+      "Mix3": {
+        "name": "Learned query correction",
+        "B": "F(a S + b J)",
+        "P": 2050,
+        "scalars": {
+          "a": 1,
+          "b": 0
+        }
+      },
+      "Mix4": {
+        "name": "Two query updates",
+        "B": "F(a S + b J + c J2)",
+        "P": 2051,
+        "scalars": {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        }
+      },
+      "MixK": {
+        "name": "Attended keys",
+        "B": "F(a S + b D)",
+        "P": 2050,
+        "scalars": {
+          "a": 1,
+          "b": 0
+        }
+      }
+    }
+  },
+  "length": 512,
+  "order": [
+    "Ref_s0",
+    "Gain_s0",
+    "Temp_s0",
+    "Post1_s0",
+    "Post2_s0",
+    "Post3_s0",
+    "Pre1_s0",
+    "Pre3_s0",
+    "Mix1_s0",
+    "Mix4_s0",
+    "Post4_s0",
+    "Pre2_s0",
+    "Pre4_s0",
+    "Mix2_s0",
+    "Mix3_s0",
+    "MixK_s0",
+    "Ref_s1",
+    "Gain_s1",
+    "Temp_s1",
+    "Post1_s1",
+    "Post2_s1",
+    "Post3_s1",
+    "Post4_s1",
+    "Pre1_s1",
+    "Pre2_s1",
+    "Pre3_s1",
+    "Pre4_s1",
+    "Mix1_s1",
+    "Mix2_s1",
+    "Mix3_s1",
+    "Mix4_s1",
+    "MixK_s1",
+    "Ref_s2",
+    "Gain_s2",
+    "Temp_s2",
+    "Post1_s2",
+    "Post2_s2",
+    "Post3_s2",
+    "Post4_s2",
+    "Pre1_s2",
+    "Pre2_s2",
+    "Pre3_s2",
+    "Pre4_s2",
+    "Mix1_s2",
+    "Mix2_s2",
+    "Mix3_s2",
+    "Mix4_s2",
+    "MixK_s2",
+    "Ref_s3",
+    "Gain_s3",
+    "Temp_s3",
+    "Post1_s3",
+    "Post2_s3",
+    "Post3_s3",
+    "Post4_s3",
+    "Pre1_s3",
+    "Pre2_s3",
+    "Pre3_s3",
+    "Pre4_s3",
+    "Mix1_s3",
+    "Mix2_s3",
+    "Mix3_s3",
+    "Mix4_s3",
+    "MixK_s3",
+    "Ref_s4",
+    "Gain_s4",
+    "Temp_s4",
+    "Post1_s4",
+    "Post2_s4",
+    "Post3_s4",
+    "Post4_s4",
+    "Pre1_s4",
+    "Pre2_s4",
+    "Pre3_s4",
+    "Pre4_s4",
+    "Mix1_s4",
+    "Mix2_s4",
+    "Mix3_s4",
+    "Mix4_s4",
+    "MixK_s4"
+  ],
+  "first_ten": [
+    "Ref_s0",
+    "Gain_s0",
+    "Temp_s0",
+    "Post1_s0",
+    "Post2_s0",
+    "Post3_s0",
+    "Pre1_s0",
+    "Pre3_s0",
+    "Mix1_s0",
+    "Mix4_s0"
+  ],
+  "data": {
+    "s0": {
+      "X": {
+        "sha256": "f5886076acd2dd4622617580136c8cde67872ad209eefa227f3b67f01c0a10e9",
+        "shape": [
+          512,
+          64
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "sha256": "ed8ac4e08b554675026d1e46bc7d928d4071a2dfff699a3d847a7016891c4263",
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "W_Q": {
+        "sha256": "3a04c0d6642c9448cc3fc5ad9d868cea8be627502a588f8e034f442fbd4e7411",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_K": {
+        "sha256": "c2b7b7bf3623f5efe94c45329cd2ad893b6aefa9edfd8c176200f3bb03fc7ddf",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_V": {
+        "sha256": "e21a5f4cc781ae323abb511f278cfd32817058a74e99322d2ba8b8298128e8a9",
+        "shape": [
+          64,
+          16
+        ],
+        "dtype": "float32"
+      }
+    },
+    "s1": {
+      "X": {
+        "sha256": "3cb164a262c3d096c4882a32702a52262bbed1ecdfd0531f91201ada8ac97a21",
+        "shape": [
+          512,
+          64
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "sha256": "927e70f45dcf657680cdcc2cf8d088bfb7618e7940503001be34341f9c934223",
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "W_Q": {
+        "sha256": "54a12d9fddd0cb67a4d1e28ddb3ad74409ead12e6b27ad7ffeb51224952ba4f5",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_K": {
+        "sha256": "0cf7dec5539ffbb67848f262ef1e7223e568fe28f85b559c3d606c65e47cb48d",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_V": {
+        "sha256": "9a62352e1e222ca9f2bf07ae88041f4d73e5216c89f4dbbf7374517e6cd8a829",
+        "shape": [
+          64,
+          16
+        ],
+        "dtype": "float32"
+      }
+    },
+    "s2": {
+      "X": {
+        "sha256": "b9e923daf6d30e05572e119fd971d6af2916c32467ab9198cda3bf3ffd18f34b",
+        "shape": [
+          512,
+          64
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "sha256": "62ecfdbb62700dee3eb9d37229c9779bf07172b841cda473380fd77b01fe9479",
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "W_Q": {
+        "sha256": "a8baacc91aadae361b8e637c31d27a48c5dedb5299e2fd81aeb454bb88e9cb89",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_K": {
+        "sha256": "f7946a0671350004f3680f50328f032c43ce519f660436f1ceb9ab25ed20cf66",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_V": {
+        "sha256": "fadcec53003498cbedd284dc0e23a9322d047f3fbb516dde8de72866b8baf862",
+        "shape": [
+          64,
+          16
+        ],
+        "dtype": "float32"
+      }
+    },
+    "s3": {
+      "X": {
+        "sha256": "2f9b56b4f0e0cff8efd5a5b88acf360113445d410b1ae36ce2d2c3f912adc105",
+        "shape": [
+          512,
+          64
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "sha256": "24d7fd713db75207aa55bc8d169d77eb7073fd00985e8f87c4ae9525594566ae",
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "W_Q": {
+        "sha256": "e9c5f91039d07b64732de73ed75a3a0a4d53e9f8417ff68ea70e089384e13317",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_K": {
+        "sha256": "47952b4c36cedf9e88cfb2d2726ecb479b00229597e333bab12c341777ce8caf",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_V": {
+        "sha256": "a3ac67bd62479812e90f289cd995464110f009b27095672e4948822cbedcf840",
+        "shape": [
+          64,
+          16
+        ],
+        "dtype": "float32"
+      }
+    },
+    "s4": {
+      "X": {
+        "sha256": "6de5cf66763803407d9c446f702ccb3e223114fd56f5c89da1e21901350c31a9",
+        "shape": [
+          512,
+          64
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "sha256": "4b4ba10ab7669053afe02ab35f9664d7ad29388df4041b9ef53b033f0bfb5dc7",
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "W_Q": {
+        "sha256": "697d85e74dce38107354cdced4f671c392e3e95e41db8210bf47971ff4f5d038",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_K": {
+        "sha256": "e4a5da68c45000c9a1c62b8b4c5c809cf3c376e53d5bbc0b21a69d10342a4bf3",
+        "shape": [
+          64,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "W_V": {
+        "sha256": "9a7257d53a4864fbf2f0884c2945410dedd48d909849539ed2a83d8e651962fb",
+        "shape": [
+          64,
+          16
+        ],
+        "dtype": "float32"
+      }
+    }
+  },
+  "extension_of": null
+}
