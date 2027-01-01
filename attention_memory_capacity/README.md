@@ -44,4 +44,27 @@ The default launch runs the seven pilot trajectories at width 16 and seed 0 for 
 - `runs/manifest.csv` lists all planned conditions. `runs/environment.json` records the runtime, and `runs/pilot.json` records pilot coverage, pending updates, time, and Metal memory.
 - Each `reports/journals/*.sqlite` contains the last successful and optional pending checkpoint, including optimizer and RNG states. Each successful write and its triangular history are committed in the same SQLite transaction. Copy a live database with SQLite's backup command to capture its WAL safely.
 - `writes.record` is JSON with training confidences, costs, and paired readout metrics. `writes.history` is a compressed structured array for causal and full recall, decoded by `metrics.decode`. It stores predicted class, float32 true-class probability, correctness, and a tie flag for every visible query row. Ties choose the lowest class index.
-- `reports/preliminary/` contains interim tables and snapshots. The final report, plots, and tables are in `reports/final/`. It also holds the labeled export after a graceful stop, with capacity bounds for unfinished trajectories whose recall thresholds remain unobserved. Curves at later checkpoints and ages use the surviving runs. An undefined rate or unavailable plateau estimate is blank in CSV.
+- `reports/preliminary/` contains interim tables and snapshots, which can include trajectories at different checkpoints. The scheduler exports the final report, plots, and tables to `reports/final/` after every trajectory reaches the requested horizon, has a proved write failure, or ends with a numerical error. An unresolved write keeps the sweep open. After a graceful stop, `analyze --stopped` writes a labeled export to `reports/final/` with capacity bounds for unfinished trajectories whose recall thresholds remain unobserved. Curves at later checkpoints and ages use the surviving runs. An undefined rate or unavailable plateau estimate is blank in CSV.
+
+## CUDA timing pilot
+
+Use a CUDA-enabled PyTorch build with support for your GPU. For the RTX 5090,
+verify that the build supports Blackwell (SM 120). The default run device
+remains MPS. Run these commands from this directory to verify CUDA and time
+the original width-16, seed-0 pilot in a separate workspace.
+
+```sh
+python3 -u test_experiment.py --device cuda -v
+python3 -u experiment.py --root reports/preliminary/cuda_pilot run --device cuda --pilot-only
+```
+
+For a matched Mac timing, run the same pilot from a fresh workspace using
+`--root reports/preliminary/mps_pilot run --device mps --pilot-only`.
+Compare elapsed time if both pilots finish the same work. If either hits the
+time budget, compare optimizer updates per second alongside the per-condition
+write counts and statuses. The pilot uses short prefixes and one width, so
+its rate is only a rough guide to full-sweep runtime.
+
+For a full CUDA run, use a separate workspace with
+`--root cuda_sweep run --device cuda`. Use the same root for status, analysis,
+and resume commands. Checkpoints are tied to the backend and PyTorch version.

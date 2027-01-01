@@ -1,0 +1,76 @@
+{
+  "warmup": [
+    {
+      "run": "d016_softmax_s0",
+      "width": 16,
+      "function": "softmax",
+      "seed": 0,
+      "successful_writes": 4,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_linear_s0",
+      "width": 16,
+      "function": "linear",
+      "seed": 0,
+      "successful_writes": 4,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_sigmoid_s0",
+      "width": 16,
+      "function": "sigmoid",
+      "seed": 0,
+      "successful_writes": 4,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_normalized_sigmoid_s0",
+      "width": 16,
+      "function": "normalized_sigmoid",
+      "seed": 0,
+      "successful_writes": 4,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_leaky_relu_s0",
+      "width": 16,
+      "function": "leaky_relu",
+      "seed": 0,
+      "successful_writes": 4,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    }
+  ],
+  "source": {
+    "kind": "copied_pilot_stream_and_regenerated_weights",
+    "path": "/home/shikaijin/PPP/Experiments/attention_memory_capacity/reports/preliminary/cuda_pilot/data/stream_s0.pt"
+  },
+  "expected_fixture_sha256": "45b6197ae1ecc2433a14f6431825e21d51dd302e83303f28aae7c6e325ffa8bb",
+  "expected_tensor_sha256": {
+    "stream": "a01406d1ffbdc8d6291aae23ec0337d94f8d9cf4d17ec374875fe769bdb585a0",
+    "4": "c9479e882e75ba2fafc7d58e618c99321af0f70c2d50b87035c3c34b1b41b545",
+    "16": "b783c9c1c22d293c29cf339ebf4828c413dd3e206400a65db4b3ad6885b1d5c9",
+    "128": "fe98b2e4f6a0bdf5b27356189786fed70cfd9830d217a64cbddff8f30a6aa295"
+  },
+  "actual_tensor_sha256": {
+    "stream": "29f90a78f92e15ea3785367b93e51719f4bd368b4c07098319dc300ff020e35a",
+    "4": "d7cd6cb2ab93b12eca0741d8a0f3863da7ad8c52201f2bc4f8e36d0305092efb",
+    "16": "9ab4d8980c369d14e0727e9f79824eeb29144f9edb6afa208f45052b72adbd08",
+    "128": "66e5cd0bfdfe544197ec830059ef58167720606a500fa9b52abc8de51e79b18d"
+  },
+  "paired_by_width": {
+    "4": false,
+    "16": false,
+    "128": false
+  }
+}

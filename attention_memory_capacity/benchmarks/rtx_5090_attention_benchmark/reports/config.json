@@ -1,0 +1,48 @@
+{
+  "input_width": 64,
+  "classes": 16,
+  "widths": [
+    4,
+    16,
+    128
+  ],
+  "functions": [
+    "softmax",
+    "linear",
+    "sigmoid",
+    "normalized_sigmoid",
+    "leaky_relu"
+  ],
+  "seeds": [
+    0
+  ],
+  "horizon": 512,
+  "device": "cuda",
+  "write_probability": 0.8,
+  "attention_epsilon": 1e-08,
+  "leaky_relu_slope": 0.01,
+  "adam": {
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "pilot": {
+    "width": 16,
+    "seed": 0,
+    "horizon": 32,
+    "budget_seconds": 120
+  },
+  "schedule": {
+    "updates_per_slice": 128,
+    "writes_per_slice": 8
+  },
+  "newest_tolerance": {
+    "rtol": 0.0003,
+    "atol": 0.0003
+  },
+  "phase_budget_seconds": 900
+}

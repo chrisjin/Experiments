@@ -42,6 +42,8 @@ def rng_state(device):
     states = {"cpu": torch.get_rng_state()}
     if device.type == "mps":
         states["mps"] = torch.mps.get_rng_state()
+    elif device.type == "cuda":
+        states["cuda"] = torch.cuda.get_rng_state(device)
     return states
 
 
@@ -49,6 +51,8 @@ def restore_rng(states, device):
     torch.set_rng_state(states["cpu"])
     if device.type == "mps":
         torch.mps.set_rng_state(states["mps"])
+    elif device.type == "cuda":
+        torch.cuda.set_rng_state(states["cuda"], device)
 
 
 def reduced_stats(tensors):

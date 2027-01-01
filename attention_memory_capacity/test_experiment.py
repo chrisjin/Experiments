@@ -1,4 +1,4 @@
-"""Portable verification of the protocol and an optional real MPS replay."""
+"""Portable verification of the protocol and optional accelerator replay."""
 
 import argparse
 import json
@@ -274,7 +274,7 @@ class ProtocolTests(unittest.TestCase):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--device", default="cpu", choices=["cpu", "mps"])
+    parser.add_argument("--device", default="cpu", choices=["cpu", "mps", "cuda"])
     args, rest = parser.parse_known_args()
     DEVICE = torch.device(args.device)
     print(f"Testing on {DEVICE} with rtol={TOL['rtol']} and atol={TOL['atol']}", flush=True)

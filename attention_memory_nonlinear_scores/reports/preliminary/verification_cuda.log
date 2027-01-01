@@ -1,0 +1,27 @@
+Device=cuda; verification tolerances {'rtol': 3e-05, 'atol': 4e-06}
+test_architectures_pairing_and_gradient (__main__.ProtocolTests.test_architectures_pairing_and_gradient) ... A1 P=2048 max_abs score=2.4e-07 logits/loss/grad=1.5e-07
+A2 P=2176 max_abs score=1.8e-07 logits/loss/grad=2.4e-07
+A3 P=2304 max_abs score=2.4e-07 logits/loss/grad=1.2e-07
+B1 P=2048 max_abs score=2.4e-07 logits/loss/grad=1.8e-07
+B2 P=2048 max_abs score=1.2e-07 logits/loss/grad=1.2e-07
+B3 P=2048 max_abs score=1.2e-07 logits/loss/grad=6e-08
+B4 P=2048 max_abs score=4.8e-07 logits/loss/grad=2.4e-07
+C1 P=2176 max_abs score=4.8e-07 logits/loss/grad=2.4e-07
+C2 P=2176 max_abs score=4.8e-07 logits/loss/grad=2.4e-07
+C3 P=2304 max_abs score=4.8e-07 logits/loss/grad=2.4e-07
+C4 P=2176 max_abs score=1.4e-06 logits/loss/grad=3e-07
+D1 P=2184 max_abs score=1.8e-07 logits/loss/grad=1.2e-07
+D2 P=2120 max_abs score=1.2e-07 logits/loss/grad=2.4e-07
+D3 P=2184 max_abs score=4.8e-07 logits/loss/grad=1.2e-07
+D4 P=2120 max_abs score=2.4e-07 logits/loss/grad=1.2e-07
+ok
+test_gate_budget_and_continuation (__main__.ProtocolTests.test_gate_budget_and_continuation) ... Real checked CUDA/CPU fixture updates per second: 1748.4
+ok
+test_metrics_boundaries (__main__.ProtocolTests.test_metrics_boundaries) ... ok
+test_proof_and_nonfinite_restore (__main__.ProtocolTests.test_proof_and_nonfinite_restore) ... ok
+test_resume_extension_and_independent_state (__main__.ProtocolTests.test_resume_extension_and_independent_state) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.838s
+
+OK

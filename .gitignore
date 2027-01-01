@@ -1,11 +1,24 @@
+# macOS metadata
 .DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+__MACOSX/
+
+# Python and local caches
 __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
 .matplotlib/
 
-# SQLite uses these temporary files while a journal is open.
+# Local process state and SQLite sidecars
+*.pid
+.scheduler.lock
+.sweep.lock
 *.sqlite-shm
 *.sqlite-wal
 *.sqlite-journal

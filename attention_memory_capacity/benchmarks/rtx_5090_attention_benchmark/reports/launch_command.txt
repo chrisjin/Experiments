@@ -1,0 +1,2 @@
+cd /home/shikaijin/PPP/Experiments/attention_memory_capacity/benchmarks/rtx_5090_attention_benchmark
+systemd-run --user --unit=rtx-5090-attention-benchmark --property=Type=exec --working-directory="$PWD" --property="StandardOutput=append:$PWD/reports/launch.log" --property="StandardError=inherit" /usr/bin/python3 -u benchmark.py

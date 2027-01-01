@@ -24,7 +24,14 @@ from train import execute_slice
 HERE = Path(__file__).resolve().parent
 
 
-def device_for_run():
+def device_for_run(backend):
+    if backend == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA unavailable. Install a CUDA-enabled PyTorch build.")
+        device = torch.device("cuda")
+        torch.set_float32_matmul_precision("highest")
+        torch.empty(1, device=device)
+        return device
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK", "0") != "0":
         raise RuntimeError("Unset PYTORCH_ENABLE_MPS_FALLBACK to run the fixed MPS protocol.")
     if not torch.backends.mps.is_available():
@@ -61,13 +68,19 @@ def snapshot(root, grid, horizon):
     return rows
 
 
-def print_progress(root, grid, horizon, title, elapsed):
+def allocated_memory(device):
+    if device.type == "cuda":
+        return torch.cuda.memory_reserved(), torch.cuda.memory_allocated()
+    return torch.mps.driver_allocated_memory(), torch.mps.current_allocated_memory()
+
+
+def print_progress(root, grid, horizon, title, elapsed, device):
     rows = snapshot(root, grid, horizon)
     counts = Counter(row["status"] for row in rows)
     total = sum(row["successful_writes"] for row in rows)
-    memory = torch.mps.driver_allocated_memory() / 2**20
+    memory = allocated_memory(device)[0] / 2**20
     print(f"{title} | {total:,} successful writes | {dict(counts)} | "
-          f"{elapsed:.1f}s | MPS driver {memory:.0f} MiB", flush=True)
+          f"{elapsed:.1f}s | {device.type.upper()} reserved {memory:.0f} MiB", flush=True)
     return rows
 
 
@@ -87,9 +100,9 @@ def schedule(root, config, grid, data, device, horizon, stopping, label, budget_
             remaining.append(condition)
         now = time.monotonic()
         if now - last_status >= 30:
-            print_progress(root, grid, horizon, label, now - started)
+            print_progress(root, grid, horizon, label, now - started, device)
             last_status = now
-    return print_progress(root, grid, horizon, label, time.monotonic() - started)
+    return print_progress(root, grid, horizon, label, time.monotonic() - started, device)
 
 
 def read_horizon(root, config, override):
@@ -99,7 +112,7 @@ def read_horizon(root, config, override):
 
 
 def start(root, config, requested_horizon, pilot_only):
-    device = device_for_run()
+    device = device_for_run(config["device"])
     runs = root / "runs"
     runs.mkdir(parents=True, exist_ok=True)
     with (runs / ".scheduler.lock").open("a") as lock:
@@ -121,10 +134,14 @@ def start(root, config, requested_horizon, pilot_only):
             "utc": datetime.now(timezone.utc).isoformat(), "python": sys.version,
             "platform": platform.platform(), "architecture": platform.machine(),
             "torch": str(torch.__version__), "numpy": np.__version__,
-            "mps_available": True, "mps_fallback": False, "dtype": "float32",
+            "device": device.type, "dtype": "float32",
             "autocast": False, "cpu_threads": torch.get_num_threads(),
-            "mps_recommended_max_memory_bytes": torch.mps.recommended_max_memory(),
         }
+        if device.type == "cuda":
+            environment.update(cuda_version=torch.version.cuda, gpu=torch.cuda.get_device_name(device))
+        else:
+            environment.update(mps_available=True, mps_fallback=False,
+                               mps_recommended_max_memory_bytes=torch.mps.recommended_max_memory())
         atomic_bytes(runs / "environment.json", json.dumps(environment, indent=2).encode())
         stop = False
 
@@ -139,9 +156,9 @@ def start(root, config, requested_horizon, pilot_only):
             return stop
 
         pilot_marker = runs / "pilot.json"
-        with torch.autocast(device_type="mps", enabled=False):
+        with torch.autocast(device_type=device.type, enabled=False):
             if pilot_only or not pilot_marker.exists():
-                print(f"MPS pilot | {len(pilot_grid)} trajectories | horizon {pilot['horizon']}", flush=True)
+                print(f"{device.type.upper()} pilot | {len(pilot_grid)} trajectories | horizon {pilot['horizon']}", flush=True)
                 start_time = time.monotonic()
                 rows = schedule(
                     root, config, pilot_grid, data, device, pilot["horizon"], stopping, "Pilot",
@@ -151,14 +168,15 @@ def start(root, config, requested_horizon, pilot_only):
                     print(f"  {row['run']} | {row['successful_writes']} successful | "
                           f"{row['status']} | pending updates {row['pending_steps']}", flush=True)
                 if not stop:
+                    reserved, allocated = allocated_memory(device)
                     details = {
                         "horizon": pilot["horizon"], "elapsed_seconds": time.monotonic() - start_time,
-                        "driver_allocated_bytes": torch.mps.driver_allocated_memory(),
-                        "current_allocated_bytes": torch.mps.current_allocated_memory(), "runs": rows,
+                        "driver_allocated_bytes": reserved,
+                        "current_allocated_bytes": allocated, "runs": rows,
                     }
                     atomic_bytes(pilot_marker, json.dumps(details, indent=2).encode())
             if not stop and not pilot_only:
-                print(f"MPS sweep | {len(grid)} trajectories | horizon {horizon}", flush=True)
+                print(f"{device.type.upper()} sweep | {len(grid)} trajectories | horizon {horizon}", flush=True)
                 rows = schedule(root, config, grid, data, device, horizon, stopping, "Sweep")
                 if all(row["status"] in TERMINAL_STATUSES for row in rows):
                     from analysis import analyze_results
@@ -172,6 +190,7 @@ def main():
     parser.add_argument("--root", type=Path, default=HERE, help="Experiment workspace")
     sub = parser.add_subparsers(dest="action", required=True)
     run = sub.add_parser("run", help="Run or resume the pilot and sweep")
+    run.add_argument("--device", choices=["mps", "cuda"], help="Override the configured backend")
     run.add_argument("--pilot-only", action="store_true")
     run.add_argument("--horizon", type=int, help="Extend the requested full horizon")
     status = sub.add_parser("status")
@@ -185,6 +204,8 @@ def main():
     root = args.root.resolve()
     config = json.loads((HERE / "config.json").read_text())
     if args.action == "run":
+        if args.device is not None:
+            config["device"] = args.device
         start(root, config, args.horizon, args.pilot_only)
         return
     horizon = read_horizon(root, config, getattr(args, "horizon", None))
