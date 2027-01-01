@@ -1,0 +1,21 @@
+Testing on mps with rtol=2e-05 and atol=2e-06
+test_dense_prefix_full_and_gradients (__main__.ProtocolTests.test_dense_prefix_full_and_gradients) ... mps softmax max errors [logits,loss,Q,K,V] causal=[0.0, 0.0, 1.1920928955078125e-07, 5.960464477539063e-08, 0.0] full=[0.0, 0.0, 1.1920928955078125e-07, 5.960464477539063e-08, 0.0]
+mps linear max errors [logits,loss,Q,K,V] causal=[1.1920928955078125e-07, 0.0, 9.5367431640625e-07, 9.5367431640625e-07, 9.5367431640625e-07] full=[1.1920928955078125e-07, 0.0, 9.5367431640625e-07, 9.5367431640625e-07, 9.5367431640625e-07]
+mps relu max errors [logits,loss,Q,K,V] causal=[2.384185791015625e-07, 0.0, 4.76837158203125e-07, 9.5367431640625e-07, 2.384185791015625e-07] full=[2.384185791015625e-07, 0.0, 4.76837158203125e-07, 9.5367431640625e-07, 2.384185791015625e-07]
+mps normalized_relu max errors [logits,loss,Q,K,V] causal=[5.960464477539063e-08, 0.0, 1.1920928955078125e-07, 1.1920928955078125e-07, 5.960464477539063e-08] full=[5.960464477539063e-08, 0.0, 1.1920928955078125e-07, 1.1920928955078125e-07, 5.960464477539063e-08]
+mps sigmoid max errors [logits,loss,Q,K,V] causal=[2.384185791015625e-07, 4.76837158203125e-07, 2.384185791015625e-07, 1.7881393432617188e-07, 4.76837158203125e-07] full=[2.384185791015625e-07, 4.76837158203125e-07, 2.384185791015625e-07, 1.7881393432617188e-07, 4.76837158203125e-07]
+mps normalized_sigmoid max errors [logits,loss,Q,K,V] causal=[2.9802322387695312e-08, 0.0, 2.9802322387695312e-08, 4.470348358154297e-08, 1.1920928955078125e-07] full=[2.9802322387695312e-08, 0.0, 2.9802322387695312e-08, 4.470348358154297e-08, 1.1920928955078125e-07]
+mps leaky_relu max errors [logits,loss,Q,K,V] causal=[2.384185791015625e-07, 0.0, 4.76837158203125e-07, 9.5367431640625e-07, 9.5367431640625e-07] full=[2.384185791015625e-07, 0.0, 4.76837158203125e-07, 9.5367431640625e-07, 9.5367431640625e-07]
+ok
+test_forced_update_and_first_write_failure (__main__.ProtocolTests.test_forced_update_and_first_write_failure) ... d016_relu_s0 proved unwritable at write 1
+ok
+test_metrics_boundaries (__main__.ProtocolTests.test_metrics_boundaries) ... ok
+test_pairing_extension_and_resume (__main__.ProtocolTests.test_pairing_extension_and_resume) ... ok
+test_relu_zero_and_adam_momentum (__main__.ProtocolTests.test_relu_zero_and_adam_momentum) ... ok
+test_tie_rule (__main__.ProtocolTests.test_tie_rule) ... ok
+test_weights_against_scalar_prefixes (__main__.ProtocolTests.test_weights_against_scalar_prefixes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.124s
+
+OK

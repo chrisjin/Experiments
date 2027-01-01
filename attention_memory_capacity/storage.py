@@ -258,7 +258,10 @@ class Journal:
 
 
 def db_path(root, condition):
-    return root / "runs" / f"{condition.name}.sqlite"
+    name = f"{condition.name}.sqlite"
+    journal = root / "reports" / "journals" / name
+    legacy = root / "runs" / name
+    return legacy if not journal.exists() and legacy.exists() else journal
 
 
 def status_at(state, horizon):

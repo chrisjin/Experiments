@@ -1,0 +1,78 @@
+{
+  "horizon": 32,
+  "elapsed_seconds": 120.00533912505489,
+  "driver_allocated_bytes": 33800192,
+  "current_allocated_bytes": 499712,
+  "runs": [
+    {
+      "run": "d016_softmax_s0",
+      "width": 16,
+      "function": "softmax",
+      "seed": 0,
+      "successful_writes": 32,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_linear_s0",
+      "width": 16,
+      "function": "linear",
+      "seed": 0,
+      "successful_writes": 32,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_relu_s0",
+      "width": 16,
+      "function": "relu",
+      "seed": 0,
+      "successful_writes": 0,
+      "status": "unresolved_write",
+      "pending_steps": 18176,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_normalized_relu_s0",
+      "width": 16,
+      "function": "normalized_relu",
+      "seed": 0,
+      "successful_writes": 1,
+      "status": "unresolved_write",
+      "pending_steps": 18017,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_sigmoid_s0",
+      "width": 16,
+      "function": "sigmoid",
+      "seed": 0,
+      "successful_writes": 32,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_normalized_sigmoid_s0",
+      "width": 16,
+      "function": "normalized_sigmoid",
+      "seed": 0,
+      "successful_writes": 32,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    },
+    {
+      "run": "d016_leaky_relu_s0",
+      "width": 16,
+      "function": "leaky_relu",
+      "seed": 0,
+      "successful_writes": 32,
+      "status": "horizon",
+      "pending_steps": null,
+      "diagnostics": null
+    }
+  ]
+}

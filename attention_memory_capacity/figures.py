@@ -7,7 +7,7 @@ import os
 from storage import atomic_bytes
 
 
-def render(output, config, tables, *, horizon):
+def render(output, config, tables, *, plot_label):
     os.environ.setdefault("MPLCONFIGDIR", str(output / ".matplotlib"))
     import matplotlib
     matplotlib.use("Agg")
@@ -29,7 +29,7 @@ def render(output, config, tables, *, horizon):
             axis.set_ylabel(ylabel)
             axis.grid(alpha=0.2)
         axes[-1].axis("off")
-        fig.suptitle(f"{title} | Final sweep at horizon {horizon}")
+        fig.suptitle(f"{title} | {plot_label}")
         return fig, dict(zip(names, axes)), axes[-1]
 
     def save(fig, name):

@@ -83,7 +83,7 @@ def summarize_capacities(rows):
     return output
 
 
-def steady_section(horizon, capacities, final=False):
+def steady_section(horizon, capacities, *, with_figures=False):
     eligible = [row for row in capacities if row["plateau_status"] != "unavailable"]
     passed = [row for row in eligible if row["plateau_status"] == "plateau"]
     both = sum(row["adjusted_plateau_status"] == "plateau" for row in passed)
@@ -132,14 +132,17 @@ def steady_section(horizon, capacities, final=False):
                              f"{passes} | {len(rows) - passes} | {adjusted_passes} |")
     lines.extend(["", "[Per-seed tail means, half means and plateau status](capacities.csv) · "
                   "[Per-checkpoint raw and chance-adjusted counts](recall.csv)"])
-    if final:
+    if with_figures:
         lines.append("[Causal M(N)](causal_M.png) · [Full M(N)](full_M.png) · "
                      "[Causal chance-adjusted curve](causal_M_adjusted.png) · "
                      "[Full chance-adjusted curve](full_M_adjusted.png)")
     return lines
 
 
-def analyze_results(root, config, grid, horizon, tables_only, *, requested_horizon):
+def analyze_results(root, config, grid, horizon, tables_only, *, requested_horizon, stopped=False):
+    primary_horizon = horizon == requested_horizon
+    if stopped and not primary_horizon:
+        raise ValueError("A stopped sweep export uses the requested horizon.")
     curves, ages, paired, capacities, writing, failures, statuses, failure_pairs = (
         [] for _ in range(8)
     )
@@ -227,10 +230,11 @@ def analyze_results(root, config, grid, horizon, tables_only, *, requested_horiz
     paired_summary = summarize_curves(paired, ("function", "width", "N"), ("M", "R", "R_old"))
     cost_summary = summarize_curves(writing, ("function", "width", "N"),
                                     ("steps", "cumulative_updates", "elapsed_seconds"))
-    primary_horizon = horizon == requested_horizon
     open_runs = sum(row["stop_reason"] not in TERMINAL_STATUSES for row in statuses)
     final = primary_horizon and open_runs == 0
-    outputs = root / "reports" if primary_horizon else root / "reports" / f"horizon_{horizon}"
+    outputs = root / "reports" / ("final" if final or stopped else "preliminary")
+    if not primary_horizon:
+        outputs /= f"horizon_{horizon}"
     tables = {
         "capacities": capacities, "capacity_summary": summary, "recall": curves,
         "recall_summary": curve_summary, "age": ages, "age_summary": age_summary,
@@ -242,34 +246,47 @@ def analyze_results(root, config, grid, horizon, tables_only, *, requested_horiz
         atomic_bytes(outputs / f"{name}.csv", csv_bytes(rows))
     diagnostics = "".join(json.dumps(row, allow_nan=False) + "\n" for row in failures)
     atomic_bytes(outputs / "failure_diagnostics.jsonl", diagnostics.encode())
-    if final and not tables_only:
+    if (final or stopped) and not tables_only:
         import figures
-        figures.render(outputs, config, tables, horizon=horizon)
+        plot_label = (f"Stopped sweep, {open_runs} unfinished, requested horizon {horizon}"
+                      if stopped else f"Final sweep at horizon {horizon}")
+        figures.render(outputs, config, tables, plot_label=plot_label)
     atomic_bytes(outputs / "report.md",
                  report(horizon, statuses, capacities, summary, failure_pairs, paired_summary,
-                        config["pilot"], final=final).encode())
-    print(f"Saved {'final' if final else 'preliminary'} analysis of {len(grid)} conditions to {outputs}",
+                        config["pilot"], final=final, stopped=stopped,
+                        with_figures=(outputs / "causal_M.png").is_file()).encode())
+    label = "stopped sweep" if stopped else ("final sweep" if final else "preliminary")
+    print(f"Saved {label} analysis of {len(grid)} conditions to {outputs}",
           flush=True)
-    if not final and not tables_only:
+    if not (final or stopped or tables_only):
         print(f"PNG export requires terminal results at the requested horizon {requested_horizon}. "
               f"Open trajectories at the analyzed horizon {horizon}: {open_runs}.", flush=True)
 
 
-def report(horizon, statuses, capacities, summary, failure_pairs, visibility, pilot, *, final=False):
+def report(horizon, statuses, capacities, summary, failure_pairs, visibility, pilot, *,
+           final=False, stopped=False, with_figures=False):
     stop = Counter(row["stop_reason"] for row in statuses)
     seeds = len(statuses)
     writes = sum(row["successful_writes"] for row in statuses)
     completed = stop["horizon"]
     total_fail = stop["write_failure"]
     pending = stop["unresolved_write"] + stop["incomplete_prefix"] + stop["unstarted"]
+    heading = "Stopped MPS sweep" if stopped else ("Final MPS results" if final else "Preliminary MPS snapshot")
+    pending_description = (f"{pending} were unfinished when the scheduler stopped."
+                           if stopped else f"{pending} were in progress or unstarted.")
     lines = [
         "# Online memory capacity of one attention head",
         "",
-        f"{'Final MPS results' if final else 'Preliminary MPS snapshot'} at horizon {horizon}. "
+        f"{heading} at requested horizon {horizon}. "
         f"Across {seeds} planned trajectories, "
         f"{completed} reached the horizon, {total_fail} had a proved write failure, "
-        f"{stop['numerical_error']} ended with a numerical error, and {pending} were still "
-        f"in progress or unstarted. The snapshot includes {writes:,} successful writes.",
+        f"{stop['numerical_error']} ended with a numerical error, and {pending_description} "
+        f"The results include {writes:,} successful writes.",
+    ]
+    if stopped:
+        lines.extend(["", "Pending writes were checkpointed. Any capacity threshold still unobserved "
+                      "at the stop is reported as a right-censored lower bound."])
+    lines.extend([
         "",
         "## Current correct recall (`M(N)`)",
         "",
@@ -281,7 +298,7 @@ def report(horizon, statuses, capacities, summary, failure_pairs, visibility, pi
         "",
         "| Attention | Successful writes (N) | Causal correct | Full correct |",
         "|---|---:|---:|---:|",
-    ]
+    ])
     for row in statuses:
         if row["width"] == pilot["width"] and row["seed"] == pilot["seed"]:
             label = row["function"].replace("_", " ").title().replace("Relu", "ReLU")
@@ -349,7 +366,7 @@ def report(horizon, statuses, capacities, summary, failure_pairs, visibility, pi
         lines.append(f"At the latest shared checkpoint (N = {last}), full minus causal recall "
                      f"ranged from {100 * min(means):+.1f} to {100 * max(means):+.1f} percentage points "
                      f"across {len(means)} contributing width and function combinations.")
-    lines.extend(["", *steady_section(horizon, capacities, final=final)])
+    lines.extend(["", *steady_section(horizon, capacities, with_figures=with_figures)])
     lines.extend([
         "", "## Limits", "",
         "Age curves report both contributing seeds and within-seed item counts.",

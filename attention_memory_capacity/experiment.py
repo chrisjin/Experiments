@@ -179,6 +179,8 @@ def main():
     analyze = sub.add_parser("analyze")
     analyze.add_argument("--horizon", type=int)
     analyze.add_argument("--tables-only", action="store_true")
+    analyze.add_argument("--stopped", action="store_true",
+                         help="Export plots and censored results after the scheduler has stopped")
     args = parser.parse_args()
     root = args.root.resolve()
     config = json.loads((HERE / "config.json").read_text())
@@ -199,8 +201,20 @@ def main():
                       f"{row['status']:18} pending updates={row['pending_steps']}")
         return
     from analysis import analyze_results
-    analyze_results(root, config, grid, horizon, args.tables_only,
-                    requested_horizon=read_horizon(root, config, None))
+    if not args.stopped:
+        analyze_results(root, config, grid, horizon, args.tables_only,
+                        requested_horizon=read_horizon(root, config, None))
+        return
+    lock_path = root / "runs" / ".scheduler.lock"
+    if not lock_path.is_file():
+        parser.error("The stopped sweep export requires a saved scheduler workspace.")
+    with lock_path.open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error("The scheduler is still running.")
+        analyze_results(root, config, grid, horizon, args.tables_only,
+                        requested_horizon=read_horizon(root, config, None), stopped=True)
 
 
 if __name__ == "__main__":

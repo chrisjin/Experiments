@@ -1,0 +1,21 @@
+Testing on cpu with rtol=2e-05 and atol=2e-06
+test_dense_prefix_full_and_gradients (__main__.ProtocolTests.test_dense_prefix_full_and_gradients) ... cpu softmax max errors [logits,loss,Q,K,V] causal=[1.1920928955078125e-07, 2.384185791015625e-07, 1.1920928955078125e-07, 1.4901161193847656e-07, 1.7881393432617188e-07] full=[1.1920928955078125e-07, 2.384185791015625e-07, 1.1920928955078125e-07, 1.4901161193847656e-07, 1.7881393432617188e-07]
+cpu linear max errors [logits,loss,Q,K,V] causal=[9.5367431640625e-07, 9.5367431640625e-07, 4.76837158203125e-07, 1.6689300537109375e-06, 9.5367431640625e-07] full=[9.5367431640625e-07, 9.5367431640625e-07, 4.76837158203125e-07, 1.6689300537109375e-06, 9.5367431640625e-07]
+cpu relu max errors [logits,loss,Q,K,V] causal=[9.5367431640625e-07, 9.5367431640625e-07, 4.76837158203125e-07, 1.1920928955078125e-06, 9.5367431640625e-07] full=[9.5367431640625e-07, 9.5367431640625e-07, 4.76837158203125e-07, 1.1920928955078125e-06, 9.5367431640625e-07]
+cpu normalized_relu max errors [logits,loss,Q,K,V] causal=[1.4901161193847656e-07, 0.0, 1.7881393432617188e-07, 1.4901161193847656e-07, 1.7881393432617188e-07] full=[1.4901161193847656e-07, 0.0, 1.7881393432617188e-07, 1.4901161193847656e-07, 1.7881393432617188e-07]
+cpu sigmoid max errors [logits,loss,Q,K,V] causal=[1.1920928955078125e-07, 0.0, 2.9802322387695312e-08, 3.5762786865234375e-07, 2.9802322387695312e-08] full=[1.1920928955078125e-07, 0.0, 2.9802322387695312e-08, 3.5762786865234375e-07, 2.9802322387695312e-08]
+cpu normalized_sigmoid max errors [logits,loss,Q,K,V] causal=[1.1920928955078125e-07, 0.0, 1.4901161193847656e-08, 3.725290298461914e-08, 5.960464477539063e-08] full=[1.1920928955078125e-07, 0.0, 1.4901161193847656e-08, 3.725290298461914e-08, 5.960464477539063e-08]
+cpu leaky_relu max errors [logits,loss,Q,K,V] causal=[9.5367431640625e-07, 9.5367431640625e-07, 4.76837158203125e-07, 9.5367431640625e-07, 9.5367431640625e-07] full=[9.5367431640625e-07, 9.5367431640625e-07, 4.76837158203125e-07, 9.5367431640625e-07, 9.5367431640625e-07]
+ok
+test_forced_update_and_first_write_failure (__main__.ProtocolTests.test_forced_update_and_first_write_failure) ... d016_relu_s0 proved unwritable at write 1
+ok
+test_metrics_boundaries (__main__.ProtocolTests.test_metrics_boundaries) ... ok
+test_pairing_extension_and_resume (__main__.ProtocolTests.test_pairing_extension_and_resume) ... ok
+test_relu_zero_and_adam_momentum (__main__.ProtocolTests.test_relu_zero_and_adam_momentum) ... ok
+test_tie_rule (__main__.ProtocolTests.test_tie_rule) ... ok
+test_weights_against_scalar_prefixes (__main__.ProtocolTests.test_weights_against_scalar_prefixes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.587s
+
+OK

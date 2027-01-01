@@ -31,6 +31,9 @@ PYTORCH_ENABLE_MPS_FALLBACK=0 .venv/bin/python -u experiment.py run --horizon 76
 # Regenerate tables and report from committed data. PNGs require terminal results.
 .venv/bin/python experiment.py analyze
 .venv/bin/python experiment.py analyze --tables-only
+
+# Export plots and right-censored results after a graceful stop.
+.venv/bin/python experiment.py analyze --stopped
 ```
 
 The default launch runs the seven pilot trajectories at width 16 and seed 0 for up to 32 writes each. After two minutes of pilot scheduling, the same scheduler switches to all 210 conditions, carrying the pilot checkpoints forward. It rotates every 128 updates or eight successful writes. These limits schedule work only. An unresolved write can continue indefinitely and is revisited in future rounds. For a foreground launch, press Ctrl-C for a graceful stop. For the initial detached launch, run `kill -TERM "$(cat runs/scheduler.pid)"` only while that PID belongs to the scheduler. A stopped or interrupted scheduler can resume with the original launch command. If the Mac sleeps, the detached process can continue when it wakes.
@@ -39,6 +42,6 @@ The default launch runs the seven pilot trajectories at width 16 and seed 0 for 
 
 - `data/stream_s*.pt` holds the prefix and the two independent generator states per seed. The manifest records the seed mapping, parameter counts, and SHA-256 hashes for stream and weight pairing. Seeds are drawn from independent CPU generators, and weights are cloned before being moved to MPS.
 - `runs/manifest.csv` lists all planned conditions. `runs/environment.json` records the runtime, and `runs/pilot.json` records pilot coverage, pending updates, time, and Metal memory.
-- Each `runs/*.sqlite` contains the last successful and optional pending checkpoint, including optimizer and RNG states. Each successful write and its triangular history are committed in the same SQLite transaction. Copy a live database with SQLite's backup command to capture its WAL safely.
+- Each `reports/journals/*.sqlite` contains the last successful and optional pending checkpoint, including optimizer and RNG states. Each successful write and its triangular history are committed in the same SQLite transaction. Copy a live database with SQLite's backup command to capture its WAL safely.
 - `writes.record` is JSON with training confidences, costs, and paired readout metrics. `writes.history` is a compressed structured array for causal and full recall, decoded by `metrics.decode`. It stores predicted class, float32 true-class probability, correctness, and a tie flag for every visible query row. Ties choose the lowest class index.
-- `reports/` contains per-seed and equal-seed-weight aggregate tables, diagnostic records, and a Markdown report. During training these are preliminary and can include trajectories at different checkpoints. The scheduler exports final PNGs automatically after every trajectory reaches the requested horizon, has a proved write failure, or ends with a numerical error. An unresolved write keeps the sweep open. Curves at later checkpoints and ages use the surviving runs. An undefined rate or unavailable plateau estimate is blank in CSV.
+- `reports/preliminary/` contains interim tables and snapshots. The final report, plots, and tables are in `reports/final/`. It also holds the labeled export after a graceful stop, with capacity bounds for unfinished trajectories whose recall thresholds remain unobserved. Curves at later checkpoints and ages use the surviving runs. An undefined rate or unavailable plateau estimate is blank in CSV.
