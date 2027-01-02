@@ -1,0 +1,98 @@
+{
+  "check_math": {
+    "status": "pass",
+    "seconds": 0.2457856080000056,
+    "cancellation_example_posterior": 0.9094706393688863
+  },
+  "check_kernels": {
+    "status": "pass",
+    "seconds": 3.1761556700075744,
+    "forward_backward_cases": 12,
+    "max_valid_lag": 63
+  },
+  "check_models": {
+    "status": "pass",
+    "seconds": 1.1467412169877207,
+    "model_cases": 12,
+    "parameters_by_layout": {
+      "A": 670720,
+      "B": 739328,
+      "C": 670720,
+      "D": 736768,
+      "E": 687232,
+      "F": 703744,
+      "G": 703744,
+      "H": 670720,
+      "I": 670720,
+      "J": 687872,
+      "K": 687872,
+      "L": 722176
+    }
+  },
+  "check_gates": {
+    "status": "pass",
+    "seconds": 0.4238537589990301,
+    "initial_alpha_gradient_l2": 0.026121895760297775,
+    "later_q_gradient_l2": 0.00019859598251059651,
+    "later_k_gradient_l2": 0.00018099893350154161,
+    "matrix_weight_decay": 0.01,
+    "gate_weight_decay": 0.0
+  },
+  "check_data": {
+    "status": "pass",
+    "seconds": 0.5719443580019288,
+    "default_runs": 60,
+    "planned_updates": 245760,
+    "evaluation_targets": {
+      "validation": 58075,
+      "test": 231715
+    },
+    "matched_historical_seeds": 5
+  },
+  "check_learning": {
+    "status": "pass",
+    "seconds": 0.1251989740121644,
+    "first_ce": 7.809073448181152,
+    "final_ce": 1.4851421117782593
+  },
+  "check_interventions": {
+    "status": "pass",
+    "seconds": 0.016929256002185866,
+    "manual_modes": 6,
+    "unchanged_weights": true
+  },
+  "check_microbatch": {
+    "status": "pass",
+    "seconds": 0.03185606600891333,
+    "effective_targets": 256,
+    "microbatch_sizes": [
+      4,
+      2
+    ]
+  },
+  "check_resume": {
+    "status": "pass",
+    "seconds": 6.660643629002152,
+    "report_and_zip_verified": true,
+    "updates": 4,
+    "interrupted_after": 2,
+    "matched_weights": "a18ffdfa72f91c1a44e434994785b29c8ed3c07e935703a06638e08c1593aa2b"
+  },
+  "independence": {
+    "status": "pass",
+    "outside_repository": true,
+    "origins": {
+      "data": "data.py",
+      "diagnostics": "diagnostics.py",
+      "metrics": "metrics.py",
+      "models": "models.py",
+      "pair_kernel": "pair_kernel.py",
+      "protocol": "protocol.py",
+      "provenance": "provenance.py",
+      "report": "report.py",
+      "train": "train.py",
+      "prepared_data": "data/prepared",
+      "fixed_indices": "reports/data"
+    }
+  }
+}

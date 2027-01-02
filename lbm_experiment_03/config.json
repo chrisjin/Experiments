@@ -1,0 +1,185 @@
+{
+  "version": "lbm03-v1",
+  "preprocessing": "lbm-data-v1",
+  "width": 64,
+  "ffn_width": 176,
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "validation_seed": 46208,
+  "test_seed": 81173,
+  "precision": "fp32",
+  "tf32": true,
+  "checkpoint_every": 256,
+  "tasks": {
+    "stories": {
+      "updates": 4096,
+      "batch": 32,
+      "targets_per_example": 64
+    }
+  },
+  "sources": {
+    "stories": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "urls": {
+        "TinyStories-train.txt": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-train.txt",
+        "TinyStories-valid.txt": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-valid.txt"
+      }
+    }
+  },
+  "validation_steps": [
+    0,
+    256,
+    512,
+    768,
+    1024,
+    1536,
+    2048,
+    3072,
+    4096
+  ],
+  "long_updates": 8192,
+  "gradient_sample_every": 64,
+  "mechanism_probe_windows": 128,
+  "production_concurrency": 15,
+  "layouts": {
+    "A": [
+      "AT",
+      "AT",
+      "AT",
+      "AT",
+      "AT",
+      "AT",
+      "AT",
+      "AT"
+    ],
+    "B": [
+      "GR",
+      "GR",
+      "GR",
+      "GR",
+      "GR",
+      "GR",
+      "GR",
+      "GR"
+    ],
+    "C": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H"
+    ],
+    "D": [
+      "J0",
+      "J0",
+      "J0",
+      "J0",
+      "J0",
+      "J0",
+      "J0",
+      "J0"
+    ],
+    "E": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "J0",
+      "J0"
+    ],
+    "F": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "J0",
+      "J0",
+      "J0",
+      "J0"
+    ],
+    "G": [
+      "J0",
+      "J0",
+      "J0",
+      "J0",
+      "H",
+      "H",
+      "H",
+      "H"
+    ],
+    "H": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "AT",
+      "AT"
+    ],
+    "I": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "AT",
+      "AT",
+      "AT",
+      "AT"
+    ],
+    "J": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "GR",
+      "GR"
+    ],
+    "K": [
+      "GR",
+      "GR",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H"
+    ],
+    "L": [
+      "GR",
+      "GR",
+      "GR",
+      "GR",
+      "GR",
+      "GR",
+      "AT",
+      "AT"
+    ]
+  },
+  "expected_parameters": {
+    "A": 670720,
+    "B": 739328,
+    "C": 670720,
+    "D": 736768,
+    "E": 687232,
+    "F": 703744,
+    "G": 703744,
+    "H": 670720,
+    "I": 670720,
+    "J": 687872,
+    "K": 687872,
+    "L": 722176
+  }
+}

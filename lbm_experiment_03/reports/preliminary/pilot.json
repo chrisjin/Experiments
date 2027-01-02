@@ -1,0 +1,733 @@
+{
+  "production_concurrency": 15,
+  "production_microbatch": 32,
+  "ratio_15_over_5": 1.0069204152249136,
+  "training_only_hours": 0.23459335624284078,
+  "benchmarks": [
+    {
+      "jobs": 5,
+      "microbatch": 32,
+      "wall_seconds": 15,
+      "updates": 4335,
+      "updates_per_second": 289.0,
+      "targets_per_second": 591872.0,
+      "median_worker_updates": 867,
+      "min_worker_updates": 867,
+      "max_worker_updates": 867,
+      "peak_gpu_mib": 4463,
+      "total_gpu_mib": 32607,
+      "cpu_utilization_pct": 15.176715176715172,
+      "measurements": [
+        {
+          "slot": 0,
+          "run_id": "lbm03-pilot-stories-A-T3-d8-s9000-2f5dbf22bafff421",
+          "layout_id": "A",
+          "updates": 867,
+          "targets": 1775616,
+          "start_delay_seconds": 0.00027870701160281897,
+          "peak_allocated_bytes": 185045504,
+          "peak_reserved_bytes": 255852544,
+          "startup_seconds": 1.012250475003384
+        },
+        {
+          "slot": 1,
+          "run_id": "lbm03-pilot-stories-B-T3-d8-s9001-880116e8f40889c6",
+          "layout_id": "B",
+          "updates": 867,
+          "targets": 1775616,
+          "start_delay_seconds": 0.00027655700978357345,
+          "peak_allocated_bytes": 197674496,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.0327785209956346
+        },
+        {
+          "slot": 2,
+          "run_id": "lbm03-pilot-stories-C-T3-d8-s9002-a9ecb92c26bb62e9",
+          "layout_id": "C",
+          "updates": 867,
+          "targets": 1775616,
+          "start_delay_seconds": 0.00027672700525727123,
+          "peak_allocated_bytes": 176591360,
+          "peak_reserved_bytes": 247463936,
+          "startup_seconds": 1.2298897029977525
+        },
+        {
+          "slot": 3,
+          "run_id": "lbm03-pilot-stories-D-T3-d8-s9003-845ec42e20cbd652",
+          "layout_id": "D",
+          "updates": 867,
+          "targets": 1775616,
+          "start_delay_seconds": 0.000283567002043128,
+          "peak_allocated_bytes": 189985280,
+          "peak_reserved_bytes": 262144000,
+          "startup_seconds": 1.2337854329962283
+        },
+        {
+          "slot": 4,
+          "run_id": "lbm03-pilot-stories-L-T3-d8-s9004-c32d3548ec7085cb",
+          "layout_id": "L",
+          "updates": 867,
+          "targets": 1775616,
+          "start_delay_seconds": 0.00029381600324995816,
+          "peak_allocated_bytes": 194582528,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.0362917419988662
+        }
+      ],
+      "telemetry": [
+        {
+          "elapsed_seconds": -0.49979688599705696,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 14,
+          "host_memory_used_mib": 10136.8671875,
+          "cpu_total_ticks": 391068106,
+          "cpu_idle_ticks": 388059562
+        },
+        {
+          "elapsed_seconds": 0.11295209800300654,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 0,
+          "host_memory_used_mib": 10141.1953125,
+          "cpu_total_ticks": 391070069,
+          "cpu_idle_ticks": 388061461
+        },
+        {
+          "elapsed_seconds": 0.7268580050003948,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10157.0078125,
+          "cpu_total_ticks": 391072030,
+          "cpu_idle_ticks": 388063115
+        },
+        {
+          "elapsed_seconds": 1.339868123002816,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10168.08984375,
+          "cpu_total_ticks": 391073990,
+          "cpu_idle_ticks": 388064768
+        },
+        {
+          "elapsed_seconds": 1.9526189750031335,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10183.66796875,
+          "cpu_total_ticks": 391075952,
+          "cpu_idle_ticks": 388066422
+        },
+        {
+          "elapsed_seconds": 2.565735869007767,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10181.34765625,
+          "cpu_total_ticks": 391077911,
+          "cpu_idle_ticks": 388068075
+        },
+        {
+          "elapsed_seconds": 3.1783892030071,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10175.859375,
+          "cpu_total_ticks": 391079875,
+          "cpu_idle_ticks": 388069732
+        },
+        {
+          "elapsed_seconds": 3.7929281610122416,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10176.859375,
+          "cpu_total_ticks": 391081835,
+          "cpu_idle_ticks": 388071385
+        },
+        {
+          "elapsed_seconds": 4.40556697100692,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10174.8046875,
+          "cpu_total_ticks": 391083794,
+          "cpu_idle_ticks": 388073038
+        },
+        {
+          "elapsed_seconds": 5.0186137210112065,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10130.5703125,
+          "cpu_total_ticks": 391085754,
+          "cpu_idle_ticks": 388074691
+        },
+        {
+          "elapsed_seconds": 5.631524381999043,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10124.21484375,
+          "cpu_total_ticks": 391087716,
+          "cpu_idle_ticks": 388076345
+        },
+        {
+          "elapsed_seconds": 6.244694106004317,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10060.55078125,
+          "cpu_total_ticks": 391089686,
+          "cpu_idle_ticks": 388078006
+        },
+        {
+          "elapsed_seconds": 6.860542879003333,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 10048.99609375,
+          "cpu_total_ticks": 391091647,
+          "cpu_idle_ticks": 388079660
+        },
+        {
+          "elapsed_seconds": 7.473700157002895,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9999.13671875,
+          "cpu_total_ticks": 391093611,
+          "cpu_idle_ticks": 388081315
+        },
+        {
+          "elapsed_seconds": 8.087276803998975,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9942.890625,
+          "cpu_total_ticks": 391095572,
+          "cpu_idle_ticks": 388082969
+        },
+        {
+          "elapsed_seconds": 8.70056229500915,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9942.7421875,
+          "cpu_total_ticks": 391097532,
+          "cpu_idle_ticks": 388084622
+        },
+        {
+          "elapsed_seconds": 9.313509375002468,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9933.078125,
+          "cpu_total_ticks": 391099495,
+          "cpu_idle_ticks": 388086275
+        },
+        {
+          "elapsed_seconds": 9.927289056009613,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9874.234375,
+          "cpu_total_ticks": 391101460,
+          "cpu_idle_ticks": 388087932
+        },
+        {
+          "elapsed_seconds": 10.541466760012554,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9873.96484375,
+          "cpu_total_ticks": 391103425,
+          "cpu_idle_ticks": 388089589
+        },
+        {
+          "elapsed_seconds": 11.156003309006337,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9874.84375,
+          "cpu_total_ticks": 391105385,
+          "cpu_idle_ticks": 388091242
+        },
+        {
+          "elapsed_seconds": 11.769140330012306,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9857.6875,
+          "cpu_total_ticks": 391107347,
+          "cpu_idle_ticks": 388092896
+        },
+        {
+          "elapsed_seconds": 12.382410692007397,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9867.5390625,
+          "cpu_total_ticks": 391109313,
+          "cpu_idle_ticks": 388094554
+        },
+        {
+          "elapsed_seconds": 12.99696220899932,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9845.1796875,
+          "cpu_total_ticks": 391111277,
+          "cpu_idle_ticks": 388096209
+        },
+        {
+          "elapsed_seconds": 13.610604744011653,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9838.6484375,
+          "cpu_total_ticks": 391113237,
+          "cpu_idle_ticks": 388097863
+        },
+        {
+          "elapsed_seconds": 14.223753841011785,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9828.51953125,
+          "cpu_total_ticks": 391115198,
+          "cpu_idle_ticks": 388099517
+        },
+        {
+          "elapsed_seconds": 14.837092202011263,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 4463,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 9822.41796875,
+          "cpu_total_ticks": 391117168,
+          "cpu_idle_ticks": 388101178
+        }
+      ]
+    },
+    {
+      "jobs": 15,
+      "microbatch": 32,
+      "wall_seconds": 15,
+      "updates": 4365,
+      "updates_per_second": 291.0,
+      "targets_per_second": 595968.0,
+      "median_worker_updates": 291,
+      "min_worker_updates": 291,
+      "max_worker_updates": 291,
+      "peak_gpu_mib": 13354,
+      "total_gpu_mib": 32607,
+      "cpu_utilization_pct": 45.35283467930593,
+      "measurements": [
+        {
+          "slot": 0,
+          "run_id": "lbm03-pilot-stories-A-T3-d8-s9000-2f5dbf22bafff421",
+          "layout_id": "A",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.33399938326329e-05,
+          "peak_allocated_bytes": 185045504,
+          "peak_reserved_bytes": 255852544,
+          "startup_seconds": 1.3878293489979114
+        },
+        {
+          "slot": 1,
+          "run_id": "lbm03-pilot-stories-B-T3-d8-s9001-880116e8f40889c6",
+          "layout_id": "B",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.18200026312843e-05,
+          "peak_allocated_bytes": 197674496,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.628093864012044
+        },
+        {
+          "slot": 2,
+          "run_id": "lbm03-pilot-stories-C-T3-d8-s9002-a9ecb92c26bb62e9",
+          "layout_id": "C",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.367999933194369e-05,
+          "peak_allocated_bytes": 176591360,
+          "peak_reserved_bytes": 247463936,
+          "startup_seconds": 1.7133995670010336
+        },
+        {
+          "slot": 3,
+          "run_id": "lbm03-pilot-stories-D-T3-d8-s9003-845ec42e20cbd652",
+          "layout_id": "D",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.665000157430768e-05,
+          "peak_allocated_bytes": 189985280,
+          "peak_reserved_bytes": 262144000,
+          "startup_seconds": 1.875136336995638
+        },
+        {
+          "slot": 4,
+          "run_id": "lbm03-pilot-stories-L-T3-d8-s9004-c32d3548ec7085cb",
+          "layout_id": "L",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.095999899320304e-05,
+          "peak_allocated_bytes": 194582528,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.7322420300042722
+        },
+        {
+          "slot": 5,
+          "run_id": "lbm03-pilot-stories-A-T3-d8-s9005-876ad4dac1f0b8d6",
+          "layout_id": "A",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 3.939299494959414e-05,
+          "peak_allocated_bytes": 185045504,
+          "peak_reserved_bytes": 255852544,
+          "startup_seconds": 1.7051019070058828
+        },
+        {
+          "slot": 6,
+          "run_id": "lbm03-pilot-stories-B-T3-d8-s9006-14bb2b3c1eeb4676",
+          "layout_id": "B",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 3.9373000618070364e-05,
+          "peak_allocated_bytes": 197674496,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.7279009540070547
+        },
+        {
+          "slot": 7,
+          "run_id": "lbm03-pilot-stories-C-T3-d8-s9007-ca5a6632b9d8f147",
+          "layout_id": "C",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.670999912079424e-05,
+          "peak_allocated_bytes": 176591360,
+          "peak_reserved_bytes": 247463936,
+          "startup_seconds": 1.9045533780008554
+        },
+        {
+          "slot": 8,
+          "run_id": "lbm03-pilot-stories-D-T3-d8-s9008-56b5b08dd168320d",
+          "layout_id": "D",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.131999882403761e-05,
+          "peak_allocated_bytes": 189985280,
+          "peak_reserved_bytes": 262144000,
+          "startup_seconds": 1.9774851749971276
+        },
+        {
+          "slot": 9,
+          "run_id": "lbm03-pilot-stories-L-T3-d8-s9009-215db7e8b3614186",
+          "layout_id": "L",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 7.572000322397798e-05,
+          "peak_allocated_bytes": 194582528,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.768338185007451
+        },
+        {
+          "slot": 10,
+          "run_id": "lbm03-pilot-stories-A-T3-d8-s9010-9795296714a92b71",
+          "layout_id": "A",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 4.952200106345117e-05,
+          "peak_allocated_bytes": 185045504,
+          "peak_reserved_bytes": 255852544,
+          "startup_seconds": 1.7121059649944073
+        },
+        {
+          "slot": 11,
+          "run_id": "lbm03-pilot-stories-B-T3-d8-s9011-391a0e9c708db534",
+          "layout_id": "B",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 4.958199860993773e-05,
+          "peak_allocated_bytes": 197674496,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.7084817830036627
+        },
+        {
+          "slot": 12,
+          "run_id": "lbm03-pilot-stories-C-T3-d8-s9012-1f26869b0ed21cd4",
+          "layout_id": "C",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 4.176299262326211e-05,
+          "peak_allocated_bytes": 176591360,
+          "peak_reserved_bytes": 247463936,
+          "startup_seconds": 1.936805691992049
+        },
+        {
+          "slot": 13,
+          "run_id": "lbm03-pilot-stories-D-T3-d8-s9013-c961b0a72cdfc1db",
+          "layout_id": "D",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 5.162200250197202e-05,
+          "peak_allocated_bytes": 189985280,
+          "peak_reserved_bytes": 262144000,
+          "startup_seconds": 1.9376687039912213
+        },
+        {
+          "slot": 14,
+          "run_id": "lbm03-pilot-stories-L-T3-d8-s9014-bac257a472dcbaa6",
+          "layout_id": "L",
+          "updates": 291,
+          "targets": 595968,
+          "start_delay_seconds": 9.190899436362088e-05,
+          "peak_allocated_bytes": 194582528,
+          "peak_reserved_bytes": 268435456,
+          "startup_seconds": 1.757321413999307
+        }
+      ],
+      "telemetry": [
+        {
+          "elapsed_seconds": -0.4998077759955777,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 51,
+          "host_memory_used_mib": 21597.04296875,
+          "cpu_total_ticks": 391128310,
+          "cpu_idle_ticks": 388109371
+        },
+        {
+          "elapsed_seconds": 0.11307775499881245,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 0,
+          "host_memory_used_mib": 21611.609375,
+          "cpu_total_ticks": 391130277,
+          "cpu_idle_ticks": 388111144
+        },
+        {
+          "elapsed_seconds": 0.7279220960044768,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21627.36328125,
+          "cpu_total_ticks": 391132243,
+          "cpu_idle_ticks": 388112191
+        },
+        {
+          "elapsed_seconds": 1.34272820399201,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21625.8203125,
+          "cpu_total_ticks": 391134212,
+          "cpu_idle_ticks": 388113238
+        },
+        {
+          "elapsed_seconds": 1.9579010089946678,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21626.89453125,
+          "cpu_total_ticks": 391136179,
+          "cpu_idle_ticks": 388114283
+        },
+        {
+          "elapsed_seconds": 2.5727691920037614,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21642.890625,
+          "cpu_total_ticks": 391138142,
+          "cpu_idle_ticks": 388115332
+        },
+        {
+          "elapsed_seconds": 3.186986849992536,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21642.9453125,
+          "cpu_total_ticks": 391140109,
+          "cpu_idle_ticks": 388116377
+        },
+        {
+          "elapsed_seconds": 3.802017199996044,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21659.47265625,
+          "cpu_total_ticks": 391142074,
+          "cpu_idle_ticks": 388117421
+        },
+        {
+          "elapsed_seconds": 4.416290601991932,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21618.3046875,
+          "cpu_total_ticks": 391144039,
+          "cpu_idle_ticks": 388118467
+        },
+        {
+          "elapsed_seconds": 5.0308931750041666,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21630.71875,
+          "cpu_total_ticks": 391146004,
+          "cpu_idle_ticks": 388119511
+        },
+        {
+          "elapsed_seconds": 5.644928327004891,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 21611.16015625,
+          "cpu_total_ticks": 391147968,
+          "cpu_idle_ticks": 388120557
+        },
+        {
+          "elapsed_seconds": 6.2595332249911735,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21430.54296875,
+          "cpu_total_ticks": 391149934,
+          "cpu_idle_ticks": 388121603
+        },
+        {
+          "elapsed_seconds": 6.874030029997812,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21430.4140625,
+          "cpu_total_ticks": 391151901,
+          "cpu_idle_ticks": 388122650
+        },
+        {
+          "elapsed_seconds": 7.4887667180009885,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21406.62109375,
+          "cpu_total_ticks": 391153866,
+          "cpu_idle_ticks": 388123696
+        },
+        {
+          "elapsed_seconds": 8.103396488993894,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21298.9765625,
+          "cpu_total_ticks": 391155834,
+          "cpu_idle_ticks": 388124743
+        },
+        {
+          "elapsed_seconds": 8.718107448003138,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21315.53125,
+          "cpu_total_ticks": 391157800,
+          "cpu_idle_ticks": 388125786
+        },
+        {
+          "elapsed_seconds": 9.33288481499767,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21280.375,
+          "cpu_total_ticks": 391159772,
+          "cpu_idle_ticks": 388126834
+        },
+        {
+          "elapsed_seconds": 9.9496565330046,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21291.515625,
+          "cpu_total_ticks": 391161740,
+          "cpu_idle_ticks": 388127881
+        },
+        {
+          "elapsed_seconds": 10.564758722990518,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 99,
+          "host_memory_used_mib": 21264.7734375,
+          "cpu_total_ticks": 391163708,
+          "cpu_idle_ticks": 388128926
+        },
+        {
+          "elapsed_seconds": 11.179945469993982,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21257.328125,
+          "cpu_total_ticks": 391165675,
+          "cpu_idle_ticks": 388129971
+        },
+        {
+          "elapsed_seconds": 11.79476548099774,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21245.55859375,
+          "cpu_total_ticks": 391167638,
+          "cpu_idle_ticks": 388131014
+        },
+        {
+          "elapsed_seconds": 12.409434995002812,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21153.6171875,
+          "cpu_total_ticks": 391169605,
+          "cpu_idle_ticks": 388132058
+        },
+        {
+          "elapsed_seconds": 13.024494044992025,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21141.03125,
+          "cpu_total_ticks": 391171572,
+          "cpu_idle_ticks": 388133102
+        },
+        {
+          "elapsed_seconds": 13.638906626001699,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21138.765625,
+          "cpu_total_ticks": 391173535,
+          "cpu_idle_ticks": 388134146
+        },
+        {
+          "elapsed_seconds": 14.253053380991332,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21074.74609375,
+          "cpu_total_ticks": 391175506,
+          "cpu_idle_ticks": 388135192
+        },
+        {
+          "elapsed_seconds": 14.869023931998527,
+          "gpu_total_mib": 32607,
+          "gpu_used_mib": 13354,
+          "gpu_utilization_pct": 98,
+          "host_memory_used_mib": 21074.98828125,
+          "cpu_total_ticks": 391177469,
+          "cpu_idle_ticks": 388136235
+        }
+      ]
+    }
+  ],
+  "failed_attempts": []
+}
