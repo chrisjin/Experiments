@@ -86,7 +86,7 @@ def verify(refresh):
         actual = digest(destination)
         if refresh:
             row["final_sha256"] = actual
-            if actual != row["pre_edit_sha256"]:
+            if actual != row["pre_edit_sha256"] and row["status"] != "adapted":
                 row["status"] = "adapted"
                 row["reason"] += ". Adapted for the frozen Experiment 03 protocol"
         elif row["final_sha256"] != actual:
