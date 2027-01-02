@@ -47,7 +47,7 @@
 
 ## Execution
 
-The default suite completed 200 of 200 runs with 819,200 optimizer updates and 1,677,721,600 target presentations. Wall time was 39.6 minutes. Initial concurrency was 5. 0 completed runs recorded a retry. The audit contains 0 issue(s) and lists all unfinished IDs.
+The default suite completed 200 of 200 runs with 819,200 optimizer updates and 1,677,721,600 target presentations. Wall time was 39.6 minutes. Initial concurrency was 5. The queue recorded 0 retries among completed runs. The audit recorded 0 issues.
 
 ## Paired effects
 
@@ -75,16 +75,21 @@ Positive improvement means baseline CE minus variant CE. Initialization and samp
 | J depth 4 → 8 | 4→8 | 5 | +0.0663 | 0.0100 | [+0.0538, +0.0788] | 5 |
 | J0 depth 4 → 8 | 4→8 | 5 | +0.0984 | 0.0053 | [+0.0917, +0.1050] | 5 |
 
-## Research questions
+## Findings
 
-- A depth scaling gave test CE depth 1 3.3622, depth 2 3.2390, depth 4 3.1149, depth 8 2.9925 nats per target.
-- B depth scaling gave test CE depth 1 3.1922, depth 2 3.1660, depth 4 3.1353, depth 8 3.0880 nats per target.
-- C depth scaling gave test CE depth 1 3.0732, depth 2 3.0172, depth 4 2.9197, depth 8 2.8086 nats per target.
-- H depth scaling gave test CE depth 1 3.2511, depth 2 3.1529, depth 4 3.0387, depth 8 2.9357 nats per target.
-- Removing content at fixed J0 weights changed test CE by +0.1192 nats on average across finished cells. The paired H and J0 rows compare separately trained models.
-- At depth 4, final probe saturation was J 66.21%, Jsqrt 5.69%, Jpow 5.73%, Jlin 3.99%. For Jlin the value is hypothetical. Compare these fractions with paired test CE and the fixed-exposure curves.
-- At depth 8, final probe saturation was J 60.58%, Jsqrt 4.80%, Jpow 4.79%, Jlin 2.14%. For Jlin the value is hypothetical. Compare these fractions with paired test CE and the fixed-exposure curves.
-- For J, depth 4 minus depth 8 validation CE finished at +0.0643 nats on 5 paired seeds. Changes in which depth led occurred at recorded steps 1536. The test endpoint comparison is in the paired table.
+- **Depth scaling.** From one to eight blocks, every measured depth increase lowered mean CE for A, B, C and H. Their total improvements were A 0.3697, B 0.1041, C 0.2646, H 0.3154 nats per target. B led A at depths 1 and 2. A led B at depths 4 and 8. C had the lowest mean CE at all four depths.
+- **Content learned from an H start.** At depth 8, J0 moved from zero to a final mean absolute alpha of 0.0272, with effective content RMS 0.0641. J0 lowered test CE relative to H by 0.0163 nats. J01 finished close to J0 on mean CE. The depth-8 fixed-weight interventions show that J relied more on content and the two gated variants relied more on learned positions in their trained states.
+
+| Depth-8 mixer | Removed content ΔCE | Removed positions ΔCE |
+| --- | ---: | ---: |
+| J | +0.5873 (5/5 seeds) | +0.2670 (5/5 seeds) |
+| J0 | +0.1421 (5/5 seeds) | +0.9087 (5/5 seeds) |
+| J01 | +0.1446 (5/5 seeds) | +0.9053 (5/5 seeds) |
+
+- **History scaling and the outer activation.** At depth 8, fixed square-root scaling reduced final probe saturation from 60.58% to 4.80% and improved test CE by 0.0925 nats. The learned exponent gained another 0.0085 nats over fixed scaling, with 4.79% saturation. Removing the outer tanh at the same scale gained 0.0398 nats and gave 2.14% hypothetical saturation. Clipping remained frequent for J (100.00%), Jsqrt (99.75%) and Jlin (100.00%). The measurements associate lower saturation with better prediction under scaling. The comparison with Jlin isolates the effect of removing the outer activation at that scale.
+- **J's depth crossover.** Depth 8 trailed depth 4 on mean validation CE by 0.0399 nats at update 1,024 and led by 0.0081 nats at update 1,536, the first measured checkpoint with a depth-8 lead. The lead reached 0.0643 nats on validation and 0.0663 nats on the final test set.
+- **Context sensitivity.** At depth 8, the mean CE gains from 8 to 64 visible tokens were A 0.1831/0.3192, B 0.1446/0.7590, C 0.1251/0.1245, J0 0.1261/0.1260 nats per target (reindexed/target-aligned). The effect for B and A was sensitive to the absolute position convention, while the estimates for C and J0 were similar.
+- **Training horizon.** The final checkpoint gave the lowest recorded validation CE for 200 of 200 completed runs.
 - For this exposure and dataset, start with C at depth 8 when test CE is the priority. It averaged 2.8086 nats per target and 153,865 training targets/s per worker.
 
 ## Measurement notes
@@ -100,6 +105,8 @@ Experiment 01 used 1,024 updates. Its one-layer C and eight-layer A scored 3.594
 - [paired_differences.csv](paired_differences.csv)
 - [paired_depth.csv](paired_depth.csv)
 - [gate_channels.csv](gate_channels.csv)
+- [validation_summary.csv](validation_summary.csv)
+- [content_ablation_summary.csv](content_ablation_summary.csv)
 - [curves.csv](curves.csv)
 - [layer_diagnostics.csv](layer_diagnostics.csv)
 - [content_ablation.csv](content_ablation.csv)
