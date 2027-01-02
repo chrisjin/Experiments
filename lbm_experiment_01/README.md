@@ -48,3 +48,5 @@ python3 sweep.py report --suite full-grid
 ```
 
 The default runs are reused by the full grid. Use `python3 sweep.py run` with the same flags to run in the foreground.
+
+Report regeneration checks final weights and journals against the manifest and fixed evaluation counts. The [completion audit](reports/final/completion_audit.json) records the verified totals. The [research report](reports/final/report.md) links the figures and the matched seed tables.

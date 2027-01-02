@@ -170,6 +170,28 @@ def first_start(suite):
     return time.time()
 
 
+def last_completion(suite):
+    completed = {}
+    if JOURNAL.is_file():
+        with JOURNAL.open(encoding="utf-8") as stream:
+            for line in stream:
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                if event["event"] == "sweep_complete" and event["suite"] == suite:
+                    completed = event
+    return completed
+
+
+def write_final_report(status, elapsed=None, concurrency=None):
+    from archive import reconcile
+
+    results = list(status.values())
+    check = reconcile(results)
+    return generate(results, REPORTS / "final", elapsed, concurrency, archive_check=check)
+
+
 def write_status(status):
     save_csv(REPORTS / "runs.csv", map(flatten, status.values()))
 
@@ -321,7 +343,7 @@ def commit_artifacts():
     subprocess.run(["git", "add", "--", relative], cwd=ROOT.parent, check=True)
     diff = subprocess.run(["git", "diff", "--cached", "--quiet", "--", relative], cwd=ROOT.parent)
     if diff.returncode == 1:
-        subprocess.run(["git", "commit", "--only", "-m", "Record Latent Belief Mixing experiment results",
+        subprocess.run(["git", "commit", "--quiet", "--only", "-m", "Record Latent Belief Mixing experiment results",
                         "--", relative], cwd=ROOT.parent, check=True)
     else:
         diff.check_returncode()
@@ -392,15 +414,18 @@ def main():
             print(f"{len(cells)} cells, {sum(cell.budget['updates'] for cell in cells):,} optimizer updates.")
             return 0
         if args.action == "report":
-            generate(list(status.values()), REPORTS / "final")
-            return 0
+            completed = last_completion(args.suite)
+            final = write_final_report(status, completed.get("elapsed_seconds"), completed.get("chosen_concurrency"))
+            if args.commit_results and not final["issues"]:
+                commit_artifacts()
+            return int(bool(final["issues"]))
         pilot_path = PRELIMINARY / "pilot.json"
         pilot = read_json(pilot_path) if pilot_path.is_file() else {}
         concurrency = args.concurrency or pilot.get("chosen_concurrency", 1)
         elapsed, final_concurrency = process_queue(cells, status, concurrency, claim, args.suite,
                                                    pilot, expected_counts, args.retry_failed)
         write_status(status)
-        final = generate(list(status.values()), REPORTS / "final", elapsed, concurrency)
+        final = write_final_report(status, elapsed, concurrency)
         journal("sweep_complete", suite=args.suite, elapsed_seconds=elapsed, status_counts=final["status_counts"],
                 chosen_concurrency=concurrency, final_concurrency=final_concurrency)
         if args.commit_results:
