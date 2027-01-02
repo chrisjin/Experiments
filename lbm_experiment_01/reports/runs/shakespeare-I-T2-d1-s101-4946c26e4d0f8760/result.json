@@ -1,0 +1,198 @@
+{
+  "run_id": "shakespeare-I-T2-d1-s101-4946c26e4d0f8760",
+  "dataset": "shakespeare",
+  "mixer": "I",
+  "tier": 2,
+  "depth": 1,
+  "seed": 101,
+  "stage": 2,
+  "data_version": "a62da7324e90d15f5150",
+  "updates": 128,
+  "batch": 32,
+  "targets_per_example": 64,
+  "status": "complete",
+  "actual_updates": 128,
+  "actual_targets": 262144,
+  "optimizer_counters": [
+    128
+  ],
+  "best_validation_step": 128,
+  "best_validation_score": 2.675300115028564,
+  "test": {
+    "ce": 2.7016635780187563,
+    "perplexity": 14.904505920685585,
+    "accuracy": 0.25489738805970147,
+    "count": 55744,
+    "bits_per_character": 3.897676646157993,
+    "eval_seconds": 0.038118708005640656,
+    "targets_per_second": 1462379.0499864586,
+    "pre_activation_rms": 9.752427937072126,
+    "saturation_fraction": 0.6561322743254879,
+    "mixer_layer_stats": [
+      {
+        "layer": 1,
+        "pre_activation_rms": 9.752427937072126,
+        "saturation_fraction": 0.6561322743254879
+      }
+    ]
+  },
+  "curves": [
+    {
+      "ce": 4.59700819090368,
+      "perplexity": 99.1871223559228,
+      "accuracy": 0.01946397818599311,
+      "count": 55744,
+      "bits_per_character": 6.632080919942685,
+      "eval_seconds": 0.32225954699970316,
+      "targets_per_second": 172978.5836261085,
+      "pre_activation_rms": 4.764451252710199,
+      "saturation_fraction": 0.35910899603544777,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 4.764451252710199,
+          "saturation_fraction": 0.35910899603544777
+        }
+      ],
+      "step": 0,
+      "targets": 0,
+      "clip_rate": 0.0,
+      "mean_preclip_norm": 0.0
+    },
+    {
+      "ce": 3.241404298610609,
+      "perplexity": 25.569603906061015,
+      "accuracy": 0.2297108208955224,
+      "count": 55744,
+      "bits_per_character": 4.6763579071216945,
+      "eval_seconds": 0.021535204999963753,
+      "targets_per_second": 2588505.6585295484,
+      "pre_activation_rms": 7.233625062022731,
+      "saturation_fraction": 0.5409926404635477,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 7.233625062022731,
+          "saturation_fraction": 0.5409926404635477
+        }
+      ],
+      "step": 32,
+      "targets": 65536,
+      "clip_rate": 0.65625,
+      "mean_preclip_norm": 1.1020536962896585
+    },
+    {
+      "ce": 2.7864333127028376,
+      "perplexity": 16.22305392979608,
+      "accuracy": 0.252529420206659,
+      "count": 55744,
+      "bits_per_character": 4.01997352200419,
+      "eval_seconds": 0.021322992994100787,
+      "targets_per_second": 2614267.1441772794,
+      "pre_activation_rms": 8.992897311386123,
+      "saturation_fraction": 0.6266431140571183,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 8.992897311386123,
+          "saturation_fraction": 0.6266431140571183
+        }
+      ],
+      "step": 64,
+      "targets": 131072,
+      "clip_rate": 0.328125,
+      "mean_preclip_norm": 0.9146319413557649
+    },
+    {
+      "ce": 2.6978090222341935,
+      "perplexity": 14.847166251643591,
+      "accuracy": 0.25884400114810563,
+      "count": 55744,
+      "bits_per_character": 3.892115697642774,
+      "eval_seconds": 0.022721276007359847,
+      "targets_per_second": 2453383.3391198395,
+      "pre_activation_rms": 9.605495553818223,
+      "saturation_fraction": 0.6506566289645522,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 9.605495553818223,
+          "saturation_fraction": 0.6506566289645522
+        }
+      ],
+      "step": 96,
+      "targets": 196608,
+      "clip_rate": 0.21875,
+      "mean_preclip_norm": 0.8016168009489775
+    },
+    {
+      "ce": 2.675300115028564,
+      "perplexity": 14.51670586749958,
+      "accuracy": 0.2583955223880597,
+      "count": 55744,
+      "bits_per_character": 3.859642208841383,
+      "eval_seconds": 0.02241025900002569,
+      "targets_per_second": 2487432.206827065,
+      "pre_activation_rms": 9.815630039637774,
+      "saturation_fraction": 0.6575332098521814,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 9.815630039637774,
+          "saturation_fraction": 0.6575332098521814
+        }
+      ],
+      "step": 128,
+      "targets": 262144,
+      "clip_rate": 0.1640625,
+      "mean_preclip_norm": 0.7332208314910531
+    }
+  ],
+  "noise": [],
+  "oracle": [],
+  "tokens": [
+    {
+      "seen": false,
+      "frequency": "all",
+      "context": "all",
+      "ce": 3.2769418205619636,
+      "perplexity": 26.49462336611073,
+      "accuracy": 0.14150855654761904,
+      "count": 21504
+    },
+    {
+      "seen": true,
+      "frequency": "all",
+      "context": "all",
+      "ce": 2.3403673359729287,
+      "perplexity": 10.385050664850386,
+      "accuracy": 0.32610981308411213,
+      "count": 34240
+    }
+  ],
+  "context": [],
+  "elapsed_seconds": 0.9408997800055658,
+  "training_seconds": 0.47504851200210396,
+  "training_targets_per_second": 551825.7470067373,
+  "precision": "fp32",
+  "tf32": true,
+  "microbatch": 32,
+  "retry": 0,
+  "peak_reserved_bytes": 56623104,
+  "parameter_counts": {
+    "total": 29058,
+    "mixers": 16384,
+    "gru_biases": 0,
+    "relative": 0,
+    "absolute": 4096,
+    "encoder": 4224,
+    "ffn": 0,
+    "norms": 64,
+    "head": 4290
+  },
+  "init_sha256": "e3ef603c55c7ee072dfa17e39330b308afd071e6bbb62ca6307c99557d4f9c06",
+  "first_batch_sha256": "d41a8fb106f1f42d8835cdfb80a9dbef1eb63eb92f1d4a5821a5a436dfc4185f",
+  "journal": "reports/journals/shakespeare-I-T2-d1-s101-4946c26e4d0f8760.jsonl",
+  "weights": "checkpoints/shakespeare-I-T2-d1-s101-4946c26e4d0f8760/final.pt",
+  "weights_sha256": "9888242a8b8dd1f59a33b01e36c6b8bbe4775aed1f3c0cf48f491c8ceed8f51a"
+}

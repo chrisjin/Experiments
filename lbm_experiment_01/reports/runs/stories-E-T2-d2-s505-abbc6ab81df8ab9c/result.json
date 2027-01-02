@@ -1,0 +1,468 @@
+{
+  "run_id": "stories-E-T2-d2-s505-abbc6ab81df8ab9c",
+  "dataset": "stories",
+  "mixer": "E",
+  "tier": 2,
+  "depth": 2,
+  "seed": 505,
+  "stage": 4,
+  "data_version": "f91a9c95665a79bf2a18",
+  "updates": 1024,
+  "batch": 32,
+  "targets_per_example": 64,
+  "status": "complete",
+  "actual_updates": 1024,
+  "actual_targets": 2097152,
+  "optimizer_counters": [
+    1024
+  ],
+  "best_validation_step": 1024,
+  "best_validation_score": 4.472389805114095,
+  "test": {
+    "ce": 4.4568168306060905,
+    "perplexity": 86.21264241012202,
+    "accuracy": 0.19427313725913298,
+    "count": 231715,
+    "eval_seconds": 0.5691568689944688,
+    "targets_per_second": 407119.7461068538,
+    "pre_activation_rms": 20.47864577152155,
+    "saturation_fraction": 0.7608338907709902,
+    "mixer_layer_stats": [
+      {
+        "layer": 1,
+        "pre_activation_rms": 10.107237892822601,
+        "saturation_fraction": 0.6451460441706407
+      },
+      {
+        "layer": 2,
+        "pre_activation_rms": 27.140258057888943,
+        "saturation_fraction": 0.8765217373713398
+      }
+    ],
+    "ce8_minus_ce64": -0.12661671598107205
+  },
+  "curves": [
+    {
+      "ce": 7.687996863694833,
+      "perplexity": 2181.9993395126644,
+      "accuracy": 0.00041325871717606545,
+      "count": 58075,
+      "eval_seconds": 0.17269415599002969,
+      "targets_per_second": 336288.160227917,
+      "pre_activation_rms": 18.795542212016482,
+      "saturation_fraction": 0.6974671760654326,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 6.924709887609053,
+          "saturation_fraction": 0.6052959535083943
+        },
+        {
+          "layer": 2,
+          "pre_activation_rms": 25.663070881323545,
+          "saturation_fraction": 0.789638398622471
+        }
+      ],
+      "step": 0,
+      "targets": 0,
+      "clip_rate": 0.0,
+      "mean_preclip_norm": 0.0
+    },
+    {
+      "ce": 5.47505794248856,
+      "perplexity": 238.6642953332316,
+      "accuracy": 0.10350408953938872,
+      "count": 58075,
+      "eval_seconds": 0.06406919199798722,
+      "targets_per_second": 906441.8980314981,
+      "pre_activation_rms": 30.694517631215522,
+      "saturation_fraction": 0.802864560912613,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 10.954512748086893,
+          "saturation_fraction": 0.6752894963409385
+        },
+        {
+          "layer": 2,
+          "pre_activation_rms": 42.00363645778783,
+          "saturation_fraction": 0.9304396254842876
+        }
+      ],
+      "step": 256,
+      "targets": 524288,
+      "clip_rate": 0.12109375,
+      "mean_preclip_norm": 0.684639934450388
+    },
+    {
+      "ce": 4.757176464017588,
+      "perplexity": 116.41675450873576,
+      "accuracy": 0.16888506241928541,
+      "count": 58075,
+      "eval_seconds": 0.06920074801018927,
+      "targets_per_second": 839225.032530702,
+      "pre_activation_rms": 22.628138554329244,
+      "saturation_fraction": 0.7727977023245803,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 9.826644892807145,
+          "saturation_fraction": 0.6518529380111924
+        },
+        {
+          "layer": 2,
+          "pre_activation_rms": 30.454923395380764,
+          "saturation_fraction": 0.8937424666379682
+        }
+      ],
+      "step": 512,
+      "targets": 1048576,
+      "clip_rate": 0.060546875,
+      "mean_preclip_norm": 0.7142739316914231
+    },
+    {
+      "ce": 4.537660876434205,
+      "perplexity": 93.47190187584486,
+      "accuracy": 0.18686181661644424,
+      "count": 58075,
+      "eval_seconds": 0.06538605899550021,
+      "targets_per_second": 888186.272306099,
+      "pre_activation_rms": 20.762236205928556,
+      "saturation_fraction": 0.7634148999139044,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 9.973096639775973,
+          "saturation_fraction": 0.6477257318123116
+        },
+        {
+          "layer": 2,
+          "pre_activation_rms": 27.616629916686616,
+          "saturation_fraction": 0.8791040680154972
+        }
+      ],
+      "step": 768,
+      "targets": 1572864,
+      "clip_rate": 0.040364583333333336,
+      "mean_preclip_norm": 0.7517624480339388
+    },
+    {
+      "ce": 4.472389805114095,
+      "perplexity": 87.5657382101654,
+      "accuracy": 0.1922341799397331,
+      "count": 58075,
+      "eval_seconds": 0.06454914699133951,
+      "targets_per_second": 899702.0519541778,
+      "pre_activation_rms": 20.482975249590417,
+      "saturation_fraction": 0.7609956145071028,
+      "mixer_layer_stats": [
+        {
+          "layer": 1,
+          "pre_activation_rms": 10.098836364178826,
+          "saturation_fraction": 0.6446007318123117
+        },
+        {
+          "layer": 2,
+          "pre_activation_rms": 27.149918125847208,
+          "saturation_fraction": 0.8773904972018941
+        }
+      ],
+      "step": 1024,
+      "targets": 2097152,
+      "clip_rate": 0.03125,
+      "mean_preclip_norm": 0.7737564338603988
+    }
+  ],
+  "noise": [],
+  "oracle": [],
+  "tokens": [
+    {
+      "seen": false,
+      "frequency": "all",
+      "context": "all",
+      "ce": 4.847347955349996,
+      "perplexity": 127.40206545254296,
+      "accuracy": 0.14065840868640778,
+      "count": 167434
+    },
+    {
+      "seen": true,
+      "frequency": "all",
+      "context": "all",
+      "ce": 3.3854926651474004,
+      "perplexity": 29.532538785260385,
+      "accuracy": 0.33902989907286024,
+      "count": 63313
+    },
+    {
+      "seen": false,
+      "frequency": "0",
+      "context": "17\u201332",
+      "ce": 20.444561004638672,
+      "perplexity": 756763242.312004,
+      "accuracy": 0.0,
+      "count": 1
+    },
+    {
+      "seen": false,
+      "frequency": "10\u201399",
+      "context": "1\u20138",
+      "ce": 16.037935574849445,
+      "perplexity": 9229685.8934037,
+      "accuracy": 0.0,
+      "count": 3
+    },
+    {
+      "seen": false,
+      "frequency": "10\u201399",
+      "context": "9\u201316",
+      "ce": 17.76716709136963,
+      "perplexity": 52021470.802272044,
+      "accuracy": 0.0,
+      "count": 2
+    },
+    {
+      "seen": false,
+      "frequency": "10\u201399",
+      "context": "17\u201332",
+      "ce": 15.921831644498385,
+      "perplexity": 8217952.467824491,
+      "accuracy": 0.0,
+      "count": 13
+    },
+    {
+      "seen": false,
+      "frequency": "10\u201399",
+      "context": "33\u201364",
+      "ce": 15.36252851486206,
+      "perplexity": 4697441.303189062,
+      "accuracy": 0.0,
+      "count": 20
+    },
+    {
+      "seen": false,
+      "frequency": "100\u2013999",
+      "context": "1\u20138",
+      "ce": 8.691464393101041,
+      "perplexity": 5951.89177331642,
+      "accuracy": 0.0031746031746031746,
+      "count": 315
+    },
+    {
+      "seen": false,
+      "frequency": "100\u2013999",
+      "context": "9\u201316",
+      "ce": 8.475723107189726,
+      "perplexity": 4796.890177240877,
+      "accuracy": 0.002932551319648094,
+      "count": 341
+    },
+    {
+      "seen": false,
+      "frequency": "100\u2013999",
+      "context": "17\u201332",
+      "ce": 8.759623896181063,
+      "perplexity": 6371.714701050118,
+      "accuracy": 0.0,
+      "count": 573
+    },
+    {
+      "seen": false,
+      "frequency": "100\u2013999",
+      "context": "33\u201364",
+      "ce": 8.639725566398901,
+      "perplexity": 5651.7785736415035,
+      "accuracy": 0.0,
+      "count": 976
+    },
+    {
+      "seen": false,
+      "frequency": "1000+",
+      "context": "1\u20138",
+      "ce": 4.075209347639266,
+      "perplexity": 58.86280208722158,
+      "accuracy": 0.2622263012980202,
+      "count": 30508
+    },
+    {
+      "seen": false,
+      "frequency": "1000+",
+      "context": "9\u201316",
+      "ce": 4.508203261864859,
+      "perplexity": 90.75860248403357,
+      "accuracy": 0.17628584096955366,
+      "count": 27064
+    },
+    {
+      "seen": false,
+      "frequency": "1000+",
+      "context": "17\u201332",
+      "ce": 4.88885411627607,
+      "perplexity": 132.80131196872082,
+      "accuracy": 0.1217240434663501,
+      "count": 43804
+    },
+    {
+      "seen": false,
+      "frequency": "1000+",
+      "context": "33\u201364",
+      "ce": 5.193609480639698,
+      "perplexity": 180.11751169655142,
+      "accuracy": 0.08534177453223431,
+      "count": 63814
+    },
+    {
+      "seen": true,
+      "frequency": "0",
+      "context": "17\u201332",
+      "ce": 21.7861909866333,
+      "perplexity": 2894826417.130473,
+      "accuracy": 0.0,
+      "count": 2
+    },
+    {
+      "seen": true,
+      "frequency": "10\u201399",
+      "context": "17\u201332",
+      "ce": 20.218544006347656,
+      "perplexity": 603673475.5628626,
+      "accuracy": 0.0,
+      "count": 1
+    },
+    {
+      "seen": true,
+      "frequency": "10\u201399",
+      "context": "33\u201364",
+      "ce": 14.75411081314087,
+      "perplexity": 2556400.6042885636,
+      "accuracy": 0.0,
+      "count": 2
+    },
+    {
+      "seen": true,
+      "frequency": "100\u2013999",
+      "context": "1\u20138",
+      "ce": 10.190007781982422,
+      "perplexity": 26635.70217794085,
+      "accuracy": 0.0,
+      "count": 5
+    },
+    {
+      "seen": true,
+      "frequency": "100\u2013999",
+      "context": "9\u201316",
+      "ce": 9.00274133682251,
+      "perplexity": 8125.327684807302,
+      "accuracy": 0.0,
+      "count": 14
+    },
+    {
+      "seen": true,
+      "frequency": "100\u2013999",
+      "context": "17\u201332",
+      "ce": 8.335033487766347,
+      "perplexity": 4167.341109345798,
+      "accuracy": 0.0,
+      "count": 94
+    },
+    {
+      "seen": true,
+      "frequency": "100\u2013999",
+      "context": "33\u201364",
+      "ce": 8.688598187039652,
+      "perplexity": 5934.856849501972,
+      "accuracy": 0.0,
+      "count": 307
+    },
+    {
+      "seen": true,
+      "frequency": "1000+",
+      "context": "1\u20138",
+      "ce": 2.423450428705949,
+      "perplexity": 11.284729371300399,
+      "accuracy": 0.6085300837776085,
+      "count": 1313
+    },
+    {
+      "seen": true,
+      "frequency": "1000+",
+      "context": "9\u201316",
+      "ce": 3.110540462962498,
+      "perplexity": 22.433165420011413,
+      "accuracy": 0.39015352038115403,
+      "count": 3778
+    },
+    {
+      "seen": true,
+      "frequency": "1000+",
+      "context": "17\u201332",
+      "ce": 3.1302563255490505,
+      "perplexity": 22.87984347931231,
+      "accuracy": 0.3760379596678529,
+      "count": 15174
+    },
+    {
+      "seen": true,
+      "frequency": "1000+",
+      "context": "33\u201364",
+      "ce": 3.476817562962023,
+      "perplexity": 32.35658525435415,
+      "accuracy": 0.31640194261314314,
+      "count": 42623
+    }
+  ],
+  "context": [
+    {
+      "context": 8,
+      "ce": 4.639247016584704,
+      "perplexity": 103.46640975343234,
+      "accuracy": 0.169921875,
+      "count": 2048
+    },
+    {
+      "context": 16,
+      "ce": 4.644869484938681,
+      "perplexity": 104.04978483512734,
+      "accuracy": 0.17578125,
+      "count": 2048
+    },
+    {
+      "context": 32,
+      "ce": 4.659723735509033,
+      "perplexity": 105.6069026890057,
+      "accuracy": 0.17333984375,
+      "count": 2048
+    },
+    {
+      "context": 64,
+      "ce": 4.7658637325657764,
+      "perplexity": 117.43250377389084,
+      "accuracy": 0.15625,
+      "count": 2048
+    }
+  ],
+  "elapsed_seconds": 9.213346198012005,
+  "training_seconds": 7.631720325312926,
+  "training_targets_per_second": 274794.13691879617,
+  "precision": "fp32",
+  "tf32": true,
+  "microbatch": 32,
+  "retry": 0,
+  "peak_reserved_bytes": 195035136,
+  "parameter_counts": {
+    "total": 292992,
+    "mixers": 24576,
+    "gru_biases": 0,
+    "relative": 0,
+    "absolute": 4096,
+    "encoder": 131072,
+    "ffn": 0,
+    "norms": 128,
+    "head": 133120
+  },
+  "init_sha256": "16a02cb755b99e1d6a9000c28902765c733d5225c35246a3c29371ed195c4d99",
+  "first_batch_sha256": "690be39345c773b469f14b5076374c8fe68a28a6e202b38902b1ec895ef369f6",
+  "journal": "reports/journals/stories-E-T2-d2-s505-abbc6ab81df8ab9c.jsonl",
+  "weights": "checkpoints/stories-E-T2-d2-s505-abbc6ab81df8ab9c/final.pt",
+  "weights_sha256": "98f619b1e5529dc2fe631ce8e676ca14a32a233b248d0ceba4ae5d10dfc7f94b"
+}
