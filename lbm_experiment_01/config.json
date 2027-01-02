@@ -1,0 +1,30 @@
+{
+  "version": "lbm01-v1",
+  "preprocessing": "lbm-data-v1",
+  "width": 64,
+  "ffn_width": 176,
+  "seeds": [101, 202, 303, 404, 505],
+  "validation_seed": 46208,
+  "test_seed": 81173,
+  "precision": "fp32",
+  "tf32": true,
+  "checkpoint_every": 64,
+  "tasks": {
+    "noise": {"updates": 512, "batch": 128, "targets_per_example": 1},
+    "shakespeare": {"updates": 128, "batch": 32, "targets_per_example": 64},
+    "stories": {"updates": 1024, "batch": 32, "targets_per_example": 64}
+  },
+  "sources": {
+    "shakespeare": {
+      "revision": "6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e",
+      "urls": {"shakespeare.txt": "https://raw.githubusercontent.com/karpathy/char-rnn/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt"}
+    },
+    "stories": {
+      "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+      "urls": {
+        "TinyStories-train.txt": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-train.txt",
+        "TinyStories-valid.txt": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStories-valid.txt"
+      }
+    }
+  }
+}

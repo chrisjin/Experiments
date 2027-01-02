@@ -1,0 +1,117 @@
+{
+  "source": {
+    "revision": "6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e",
+    "urls": {
+      "shakespeare.txt": "https://raw.githubusercontent.com/karpathy/char-rnn/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt"
+    }
+  },
+  "files": {
+    "shakespeare.txt": {
+      "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "bytes": 1115394
+    }
+  },
+  "vocabulary": [
+    "<unk>",
+    "\n",
+    " ",
+    "!",
+    "$",
+    "&",
+    "'",
+    ",",
+    "-",
+    ".",
+    "3",
+    ":",
+    ";",
+    "?",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+  ],
+  "vocab_size": 66,
+  "specials": [
+    0
+  ],
+  "splits": {
+    "train": {
+      "characters": 1003854,
+      "sha256": "a9e24e23a1ec77744dad26844bfd5a09b6e041954e1eef0000e7f24cba6db735",
+      "tokens_sha256": "ff271870a41c6b422765d095d3e6c4678517c15aed618609fc31e71f06f412ff",
+      "unknown": 0,
+      "evaluation_windows": null,
+      "dropped_targets": null
+    },
+    "validation": {
+      "characters": 55770,
+      "sha256": "c64e90c160750d91a9d2d9b1ace5eab1a440f5a1701d32a8e97a179b7839f1c8",
+      "tokens_sha256": "4ab5dfeef98d5e5e0f32b02a2e611d1f51b2e0c47fde3cc22307885e4f0939e2",
+      "unknown": 0,
+      "evaluation_windows": 871,
+      "dropped_targets": 25
+    },
+    "test": {
+      "characters": 55770,
+      "sha256": "8b5a8c8af45905547ad03b7aae6980a277a5dd78924a6e6ac64b75d63d7d40bd",
+      "tokens_sha256": "cfd44ba2c88fa61e5e50525088cd99c05b774fde366e99ec5ae427b732e65cf5",
+      "unknown": 0,
+      "evaluation_windows": 871,
+      "dropped_targets": 25
+    }
+  },
+  "version": "lbm-data-v1",
+  "validation_seed": 46208,
+  "test_seed": 81173,
+  "training_seed_scheme": "numpy.PCG64(sha256(JSON(dataset, seed, update)))",
+  "fingerprint": "a62da7324e90d15f5150"
+}

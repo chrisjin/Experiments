@@ -1,0 +1,52 @@
+{
+  "check_math": {
+    "status": "pass",
+    "seconds": 0.24864822698873468,
+    "cancellation_example_posterior": 0.9094706393688863
+  },
+  "check_kernels": {
+    "status": "pass",
+    "seconds": 0.43578078200516757,
+    "forward_backward_cases": 30,
+    "checked_lags": [
+      1,
+      2,
+      3,
+      64
+    ]
+  },
+  "check_models": {
+    "status": "pass",
+    "seconds": 0.27163689699955285,
+    "mixer_tier_cases": 30,
+    "query_only_cases": 10,
+    "stress": "TinyStories J T3 depth 8"
+  },
+  "check_data": {
+    "status": "pass",
+    "seconds": 0.15200534800533205,
+    "default_runs": 575,
+    "planned_updates": 377600,
+    "matched_initialization": "d26a0b1146451abb4bf30b268dba1005500661aa59414e39d4dc33873c484706",
+    "first_batch_hash": "8bb937030fa6f4ed6d778c7bc5bfb830d67bd266a420eeeebb26f8aa6991b743"
+  },
+  "check_oracle": {
+    "status": "pass",
+    "seconds": 0.012718600002699532,
+    "enumerated_examples": 64,
+    "flip_samples": 150000
+  },
+  "check_learning": {
+    "status": "pass",
+    "seconds": 0.18784311799390707,
+    "first_ce": 4.51970100402832,
+    "final_ce": 1.6178405284881592
+  },
+  "check_resume": {
+    "status": "pass",
+    "seconds": 4.326428196000052,
+    "updates": 4,
+    "interrupted_after": 2,
+    "matched_weights": "ba446ccc0813fe6235fe37d4cf23008069e09a7f82bff1d5883d0e7219974983"
+  }
+}
