@@ -1,0 +1,85 @@
+{
+  "check_math": {
+    "status": "pass",
+    "seconds": 0.22819326000171714,
+    "cancellation_example_posterior": 0.9094706393688863
+  },
+  "check_kernels": {
+    "status": "pass",
+    "seconds": 3.1813146989879897,
+    "forward_backward_cases": 12,
+    "max_valid_lag": 63
+  },
+  "check_models": {
+    "status": "pass",
+    "seconds": 1.1981432360043982,
+    "model_cases": 20,
+    "depths": [
+      1,
+      8
+    ],
+    "one_layer_counts": {
+      "A": 318592,
+      "B": 318592,
+      "C": 327168,
+      "H": 318592,
+      "J": 326784,
+      "J0": 326848,
+      "J01": 326848,
+      "Jsqrt": 326784,
+      "Jpow": 326848,
+      "Jlin": 326784
+    }
+  },
+  "check_gates": {
+    "status": "pass",
+    "seconds": 0.5211221829958959,
+    "initial_alpha_gradient_l2": 0.01736612431704998,
+    "later_q_gradient_l2": 0.0001735561527311802,
+    "later_k_gradient_l2": 0.00014922223635949194,
+    "matrix_weight_decay": 0.01,
+    "gate_weight_decay": 0.0
+  },
+  "check_data": {
+    "status": "pass",
+    "seconds": 0.5172376770060509,
+    "default_runs": 200,
+    "planned_updates": 819200,
+    "evaluation_targets": {
+      "validation": 58075,
+      "test": 231715
+    },
+    "matched_historical_seeds": 5
+  },
+  "check_learning": {
+    "status": "pass",
+    "seconds": 0.03568895100033842,
+    "first_ce": 7.6728129386901855,
+    "final_ce": 5.906783103942871
+  },
+  "check_resume": {
+    "status": "pass",
+    "seconds": 5.990491830001702,
+    "report_and_zip_verified": true,
+    "updates": 4,
+    "interrupted_after": 2,
+    "matched_weights": "ba446ccc0813fe6235fe37d4cf23008069e09a7f82bff1d5883d0e7219974983"
+  },
+  "independence": {
+    "status": "pass",
+    "outside_repository": true,
+    "origins": {
+      "data": "data.py",
+      "diagnostics": "diagnostics.py",
+      "metrics": "metrics.py",
+      "models": "models.py",
+      "pair_kernel": "pair_kernel.py",
+      "protocol": "protocol.py",
+      "provenance": "provenance.py",
+      "report": "report.py",
+      "train": "train.py",
+      "prepared_data": "data/prepared",
+      "fixed_indices": "reports/data"
+    }
+  }
+}
